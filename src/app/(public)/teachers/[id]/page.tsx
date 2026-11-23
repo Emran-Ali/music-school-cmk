@@ -1,10 +1,11 @@
 "use client";
 
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useMemo } from "react";
+import { useBookingGate } from "@/components/auth";
 import { familyStudents } from "@/components/family";
 import { TeacherProfileView } from "@/components/teacher-profile";
-import { BackLink, ButtonLink, Card, EmptyState, PlaceTag } from "@/components/ui";
+import { BackLink, Button, ButtonLink, Card, EmptyState, PlaceTag } from "@/components/ui";
 import { DISCIPLINE, teacherShort } from "@/lib/catalog";
 import { openSlots } from "@/lib/logic";
 import { dispatch, useApp } from "@/lib/store";
@@ -13,33 +14,25 @@ import { fmtDay, fmtTime } from "@/lib/time";
 export default function TeacherProfilePage() {
   const { id } = useParams<{ id: string }>();
   const s = useApp();
-  const router = useRouter();
+  const gate = useBookingGate();
   const t = s.teachers[id];
   const next = useMemo(() => (t ? openSlots(s, { teacherId: t.id, duration: 30 }).filter((o) => !o.blocked).slice(0, 8) : []), [s, t]);
 
-  if (!t) return <EmptyState title="Teacher not found" action={<ButtonLink href="/parent/teachers">All teachers</ButtonLink>} />;
+  if (!t) return <EmptyState title="Teacher not found" action={<ButtonLink href="/teachers">All teachers</ButtonLink>} />;
 
-  const kid = familyStudents(s)[0];
+  const bookPath = `/parent/book/${t.id}`;
   const startWith = (o: (typeof next)[number]) => {
+    const kid = familyStudents(s)[0];
     dispatch({
       type: "setDraft",
-      draft: {
-        teacherId: t.id,
-        studentId: kid.id,
-        discipline: t.disciplines[0],
-        place: o.place,
-        duration: 30,
-        plan: "single",
-        date: o.date,
-        start: o.start,
-      },
+      draft: { teacherId: t.id, studentId: kid.id, discipline: t.disciplines[0], place: o.place, duration: 30, plan: "single", date: o.date, start: o.start },
     });
-    router.push(`/parent/book/${t.id}`);
+    gate.go(bookPath);
   };
 
   return (
     <>
-      <BackLink href="/parent/teachers" label="All teachers" />
+      <BackLink href="/teachers" label="All teachers" />
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
         <TeacherProfileView teacher={t} />
         <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
@@ -48,9 +41,9 @@ export default function TeacherProfilePage() {
             <p className="mt-1 text-[14px] text-ink-2">
               {t.disciplines.map((d) => DISCIPLINE[d]?.name).join(", ")}. In person{t.offersOnline ? " or online" : ""}.
             </p>
-            <ButtonLink href={`/parent/book/${t.id}`} full size="lg" className="mt-4">
+            <Button full size="lg" className="mt-4" onClick={() => gate.go(bookPath)}>
               Book a lesson
-            </ButtonLink>
+            </Button>
           </Card>
           <Card>
             <p className="font-bold">Next open times</p>
@@ -76,6 +69,7 @@ export default function TeacherProfilePage() {
           </Card>
         </div>
       </div>
+      {gate.modal}
     </>
   );
 }

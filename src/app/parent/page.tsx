@@ -35,7 +35,7 @@ export default function ParentHome() {
       <PageHeader
         title={`Hi ${fam.parent.split(" ")[0]}`}
         sub={`${fmtDayLong(TODAY)} · Term 4, Week ${termWeek(TODAY)}`}
-        actions={<ButtonLink href="/parent/teachers">Book a lesson</ButtonLink>}
+        actions={<ButtonLink href="/teachers">Book a lesson</ButtonLink>}
       />
 
       {owed.length > 0 && (
@@ -73,7 +73,7 @@ export default function ParentHome() {
                     <p className="text-[14px] text-ink-2">No lessons booked</p>
                   </div>
                 </div>
-                <ButtonLink href="/parent/teachers" variant="secondary" className="mt-4" full>
+                <ButtonLink href="/teachers" variant="secondary" className="mt-4" full>
                   Find a teacher
                 </ButtonLink>
               </Card>

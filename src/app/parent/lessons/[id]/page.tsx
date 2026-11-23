@@ -116,7 +116,7 @@ export default function ParentLessonDetail() {
 
         <aside className="space-y-4">
           <Card>
-            <Link href={`/parent/teachers/${t.id}`} className="flex items-center gap-3">
+            <Link href={`/teachers/${t.id}`} className="flex items-center gap-3">
               <Avatar name={teacherName(t)} tone={t.tone} size={48} />
               <div>
                 <p className="font-bold hover:text-brand">{teacherName(t)}</p>

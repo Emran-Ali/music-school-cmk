@@ -1,5 +1,5 @@
-import { TeacherShell } from "@/components/shells";
+import { AppShell } from "@/components/shells";
 
 export default function TeacherLayout({ children }: LayoutProps<"/teacher">) {
-  return <TeacherShell>{children}</TeacherShell>;
+  return <AppShell role="teacher">{children}</AppShell>;
 }

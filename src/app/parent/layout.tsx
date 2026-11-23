@@ -1,5 +1,5 @@
-import { ParentShell } from "@/components/shells";
+import { AppShell } from "@/components/shells";
 
 export default function ParentLayout({ children }: LayoutProps<"/parent">) {
-  return <ParentShell>{children}</ParentShell>;
+  return <AppShell role="parent">{children}</AppShell>;
 }

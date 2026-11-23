@@ -15,16 +15,28 @@ npm run dev          # http://localhost:3000
 npm run build && npm start
 ```
 
-Open `/` and choose **Sarah Nguyen** (parent of Ethan and Mia) or **Ms Sophie Tran** (piano teacher). The avatar menu in either panel switches roles or resets the demo data.
+Open `/`. A notice pops up saying it's a demo. From there:
+
+- **Browse teachers** at `/teachers` without logging in (public).
+- **Book** asks you to log in first. Logging in is demo-only: pick **Sarah Nguyen** (parent of Ethan and Mia) or **Ms Sophie Tran** (piano teacher). No password.
+- `/parent/*` and `/teacher/*` need the matching demo login. Logged out, you're sent to `/login` and brought back afterwards.
+- Both panels have a white top bar, a sidebar menu on desktop and tabs at the bottom on phones. The Melody Land wordmark always goes to `/`.
+- The avatar menu switches account, resets the demo data or logs out.
 
 ## What's in it
+
+### Public (`/`, `/teachers`, `/login`)
+| Page | What you can do |
+|---|---|
+| Home | What the app does, demo logins, studios and instruments. Shows the demo notice on load |
+| Teachers | Browse all 8 teachers, filter by instrument and location (Castle Hill, Dural, Woodcroft, Online), search |
+| Teacher profile | Bio, instruments, programs, languages, qualifications, weekly teaching hours, next open times. Booking asks you to log in |
+| Log in | Demo accounts, no password |
 
 ### Parent / student (`/parent`)
 | Page | What you can do |
 |---|---|
 | Home | Next lesson for each child, make-ups to book, this week, practice progress |
-| Teachers | Browse all 8 teachers, filter by instrument and location (Castle Hill, Dural, Woodcroft, Online), search |
-| Teacher profile | Bio, instruments, programs, languages, qualifications, weekly teaching hours, next open times |
 | Book a lesson | Student → instrument → in person or online → length (30/45/60) → once or weekly to end of term → pick a time |
 | Payment | Mock card payment (demo card filled in), then a receipt |
 | Lessons | Upcoming / past / cancelled, by child; reschedule, cancel, book make-ups |
@@ -52,6 +64,7 @@ Open `/` and choose **Sarah Nguyen** (parent of Ethan and Mia) or **Ms Sophie Tr
 - Next.js 16 (App Router) + React 19 + Tailwind CSS 4.
 - `src/lib/catalog.ts`: disciplines, programs, locations, teachers and their weekly hours.
 - `src/lib/seed.ts`: generates the demo families, students, weekly lessons, make-ups, practice tasks and logs.
+- `src/lib/session.ts`: demo login (which account is logged in), saved in the browser.
 - `src/lib/store.ts`: one shared store (all actions in a reducer), saved to `localStorage`.
 - `src/lib/logic.ts`: open-time search, notice rule, weekly bookings, practice totals.
 - `src/components/*`: UI kit, shells, time picker, reschedule / cancel / make-up dialogs, profile view, practice pieces.

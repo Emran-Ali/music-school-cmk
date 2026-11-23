@@ -146,7 +146,7 @@ export default function SchedulePage() {
       </div>
 
       {dirty && (
-        <div className="sheet-up fixed inset-x-0 bottom-0 z-40 bg-card shadow-[0_-10px_30px_-12px_rgba(40,20,10,0.25)] lg:left-64">
+        <div className="sheet-up fixed inset-x-0 bottom-16 z-40 bg-card shadow-[0_-10px_30px_-12px_rgba(40,20,10,0.25)] lg:bottom-0 lg:left-64">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10">
             <p className="text-[14.5px] font-bold">{hasProblems ? "Fix the times marked in red to save." : "You have unsaved changes to your weekly hours."}</p>
             <div className="flex gap-2">

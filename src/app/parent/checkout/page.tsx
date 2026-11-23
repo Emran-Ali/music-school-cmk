@@ -24,7 +24,7 @@ export default function CheckoutPage() {
       <EmptyState
         title="Nothing to pay for yet"
         text="Pick a teacher and a time first."
-        action={<ButtonLink href="/parent/teachers">Find a teacher</ButtonLink>}
+        action={<ButtonLink href="/teachers">Find a teacher</ButtonLink>}
       />
     );
   }

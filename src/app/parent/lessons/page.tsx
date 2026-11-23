@@ -39,7 +39,7 @@ export default function ParentLessons() {
 
   return (
     <>
-      <PageHeader title="Lessons" sub="Move, cancel or book make-ups. Changes need 24 hours' notice." actions={<ButtonLink href="/parent/teachers">Book a lesson</ButtonLink>} />
+      <PageHeader title="Lessons" sub="Move, cancel or book make-ups. Changes need 24 hours' notice." actions={<ButtonLink href="/teachers">Book a lesson</ButtonLink>} />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Segmented
@@ -91,7 +91,7 @@ export default function ParentLessons() {
         {list.length === 0 && (
           <EmptyState
             title={tab === "upcoming" ? "No upcoming lessons" : tab === "past" ? "No past lessons yet" : "No cancelled lessons"}
-            action={tab === "upcoming" ? <ButtonLink href="/parent/teachers">Book a lesson</ButtonLink> : undefined}
+            action={tab === "upcoming" ? <ButtonLink href="/teachers">Book a lesson</ButtonLink> : undefined}
           />
         )}
         {groupByWeek(list).map(([monday, items]) => (

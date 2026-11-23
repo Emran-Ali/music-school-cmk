@@ -33,7 +33,7 @@ export default function ParentPractice() {
             icon={<INote className="h-8 w-8" />}
             title={`${st?.first} hasn't booked any lessons yet`}
             text="Practice tasks appear here once a teacher has lessons with them."
-            action={<ButtonLink href="/parent/teachers">Find a teacher</ButtonLink>}
+            action={<ButtonLink href="/teachers">Find a teacher</ButtonLink>}
           />
         )}
         {teacherIds.map((tid) => {

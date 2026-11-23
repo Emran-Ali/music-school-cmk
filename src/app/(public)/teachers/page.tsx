@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useBookingGate } from "@/components/auth";
 import { ISearch } from "@/components/icons";
-import { Avatar, ButtonLink, Chip, EmptyState, Input, PageHeader, PlaceTag, Tag } from "@/components/ui";
+import { Avatar, Button, ButtonLink, Chip, EmptyState, Input, PageHeader, PlaceTag, Tag } from "@/components/ui";
 import { DISCIPLINE, DISCIPLINE_GROUPS, placeName, teacherName } from "@/lib/catalog";
 import { teacherPlaces } from "@/lib/logic";
 import { useApp } from "@/lib/store";
@@ -17,6 +18,7 @@ export default function TeachersPage() {
   const [group, setGroup] = useState<string>("all");
   const [place, setPlace] = useState<Place | "all">("all");
   const [q, setQ] = useState("");
+  const gate = useBookingGate();
 
   const list = Object.values(s.teachers).filter((t) => {
     if (group !== "all" && !t.disciplines.some((d) => DISCIPLINE[d]?.group === group)) return false;
@@ -69,7 +71,7 @@ export default function TeachersPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((t) => (
             <article key={t.id} className="flex flex-col rounded-2xl bg-card p-5 ring-1 ring-line">
-              <Link href={`/parent/teachers/${t.id}`} className="flex items-center gap-3">
+              <Link href={`/teachers/${t.id}`} className="flex items-center gap-3">
                 <Avatar name={teacherName(t)} tone={t.tone} size={52} />
                 <div className="min-w-0">
                   <p className="font-display text-[18px] font-bold leading-tight hover:text-brand">{teacherName(t)}</p>
@@ -92,15 +94,16 @@ export default function TeachersPage() {
                 {t.languages.length > 1 ? `Lessons in ${t.languages.join(" or ")}` : `${t.yearsTeaching} years teaching`} · Ages {t.ages}
               </p>
               <div className="mt-4 grid grid-cols-2 gap-2">
-                <ButtonLink href={`/parent/teachers/${t.id}`} variant="outline">
+                <ButtonLink href={`/teachers/${t.id}`} variant="outline">
                   Profile
                 </ButtonLink>
-                <ButtonLink href={`/parent/book/${t.id}`}>Book</ButtonLink>
+                <Button onClick={() => gate.go(`/parent/book/${t.id}`)}>Book</Button>
               </div>
             </article>
           ))}
         </div>
       )}
+      {gate.modal}
     </>
   );
 }

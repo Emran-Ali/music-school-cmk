@@ -64,7 +64,7 @@ export default function BookPage() {
     [s, t, effDuration, effMode, loc, studentId],
   );
 
-  if (!t) return <EmptyState title="Teacher not found" action={<ButtonLink href="/parent/teachers">All teachers</ButtonLink>} />;
+  if (!t) return <EmptyState title="Teacher not found" action={<ButtonLink href="/teachers">All teachers</ButtonLink>} />;
 
   const chosen = slot && slots.some((o) => o.date === slot.date && o.start === slot.start && o.place === slot.place && !o.blocked) ? slot : null;
   const student = s.students[studentId];
@@ -84,7 +84,7 @@ export default function BookPage() {
 
   return (
     <>
-      <BackLink href={`/parent/teachers/${t.id}`} label={`${teacherName(t)}'s profile`} />
+      <BackLink href={`/teachers/${t.id}`} label={`${teacherName(t)}'s profile`} />
       <h1 className="mb-6 font-display text-[26px] font-bold leading-tight sm:text-[30px]">Book a lesson with {teacherShort(t)}</h1>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
