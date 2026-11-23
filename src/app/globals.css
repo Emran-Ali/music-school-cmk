@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/*
+  Theme taken from melodylandmusic.com.au:
+  maroon #800000 (buttons), red #AB1616 (accents), slate #455A64, Cabin for headings, Lato for body.
+*/
+@theme inline {
+  --font-sans: var(--font-lato), "Lato", Arial, sans-serif;
+  --font-display: var(--font-cabin), "Cabin", Arial, sans-serif;
+
+  --color-brand: #800000;
+  --color-brand-hover: #6c0a0a;
+  --color-brand-red: #ab1616;
+  --color-brand-soft: #f7eded;
+  --color-brand-line: #e8cfcf;
+
+  --color-paper: #faf7f2;
+  --color-card: #ffffff;
+  --color-line: #ebe5db;
+  --color-line-strong: #d9d1c5;
+  --color-ink: #262220;
+  --color-ink-2: #5d5650;
+  --color-ink-3: #938a81;
+
+  /* Places, always shown with their name */
+  --color-ch: #1c6a72;
+  --color-ch-soft: #e1eeee;
+  --color-dural: #95580f;
+  --color-dural-soft: #f4e9d8;
+  --color-wood: #5a6a1c;
+  --color-wood-soft: #ecefd9;
+  --color-online: #455a64;
+  --color-online-soft: #e5eaed;
+
+  --color-ok: #2f6b3a;
+  --color-ok-soft: #e4f0e3;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fbefd5;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 240ms ease-out both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade {
+  animation: fade 160ms ease-out both;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.sheet-up {
+  animation: sheet-up 220ms ease-out both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+/* Let grid columns shrink on small screens instead of overflowing (e.g. the scrolling day strip). */
+.grid > * {
+  min-width: 0;
+}
