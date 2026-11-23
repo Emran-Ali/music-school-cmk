@@ -131,15 +131,18 @@ export function DemoNotice() {
     setDismissed(true);
   };
   return (
-    <Modal
-      open={mounted && !dismissed}
-      onClose={close}
-      title="Welcome to the demo"
-      footer={<Button onClick={close}>Got it</Button>}
-    >
+    <Modal open={mounted && !dismissed} onClose={close} plain title="Welcome, Melinda" footer={<Button onClick={close}>Got it</Button>}>
       <p className="text-[16px] leading-relaxed text-ink">
-        Demo app built for Melody Land Music School. Teachers, families, bookings and payments are all made up. No real payments are taken.
+        <span className="font-bold">Built by MVP Craft</span> · A demonstration prepared for Melody Land Music School. All names, bookings and payments shown are sample data.
       </p>
+      <a
+        href="https://mvpcraft.dev"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-block text-[15px] font-bold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
+      >
+        mvpcraft.dev
+      </a>
     </Modal>
   );
 }

@@ -385,6 +385,7 @@ export function Modal({
   children,
   footer,
   wide,
+  plain,
 }: {
   open: boolean;
   onClose: () => void;
@@ -393,6 +394,8 @@ export function Modal({
   children: ReactNode;
   footer?: ReactNode;
   wide?: boolean;
+  /** One background colour for the whole card, with no separate footer band. */
+  plain?: boolean;
 }) {
   useEffect(() => {
     if (!open) return;
@@ -414,7 +417,8 @@ export function Modal({
         aria-modal
         onMouseDown={(e) => e.stopPropagation()}
         className={cx(
-          "sheet-up flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-paper shadow-[0_30px_80px_-20px_rgba(30,15,10,0.45)] sm:rounded-3xl",
+          "sheet-up flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl shadow-[0_30px_80px_-20px_rgba(30,15,10,0.45)] sm:rounded-3xl",
+          plain ? "bg-card" : "bg-paper",
           wide ? "sm:max-w-2xl" : "sm:max-w-lg",
         )}
       >
@@ -428,7 +432,7 @@ export function Modal({
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 sm:px-6">{children}</div>
-        {footer && <div className="flex flex-wrap justify-end gap-2 bg-card px-5 py-4 sm:px-6">{footer}</div>}
+        {footer && <div className={cx("flex flex-wrap justify-end gap-2 px-5 sm:px-6", plain ? "pb-6 pt-1" : "bg-card py-4")}>{footer}</div>}
       </div>
     </div>,
     document.body,

@@ -55,7 +55,12 @@ export default function Home() {
         </div>
       </section>
 
-      <p className="mt-16 text-[13px] text-ink-3">Demo app built for Melody Land Music School. Teachers, families, bookings and payments are all made up. No real payments are taken.</p>
+      <p className="mt-16 text-[13px] text-ink-3">
+        Built by MVP Craft · A demonstration prepared for Melody Land Music School. All names, bookings and payments shown are sample data.{" "}
+        <a href="https://mvpcraft.dev" target="_blank" rel="noopener noreferrer" className="font-bold text-ink-2 hover:text-brand">
+          mvpcraft.dev
+        </a>
+      </p>
     </>
   );
 }
