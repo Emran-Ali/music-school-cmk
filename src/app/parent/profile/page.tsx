@@ -4,7 +4,7 @@ import { useState } from "react";
 import { familyStudents } from "@/components/family";
 import { ICheck, IPlus, IReceipt } from "@/components/icons";
 import { Avatar, Button, Card, Field, Input, Modal, Money, PageHeader, SectionTitle, Select } from "@/components/ui";
-import { DISCIPLINE, LEVELS, teacherShort } from "@/lib/catalog";
+import { DISCIPLINE, LEVELS, SCHOOL, teacherShort } from "@/lib/catalog";
 import { PARENT_FAMILY } from "@/lib/seed";
 import { dispatch, toast, useApp } from "@/lib/store";
 import { fmtStamp } from "@/lib/time";
@@ -180,7 +180,9 @@ export default function ParentProfile() {
           </Card>
           <Card>
             <p className="font-bold">Need help?</p>
-            <p className="mt-1 text-[14px] text-ink-2">Email the CMK front desk at admin@craft-music.com.</p>
+            <p className="mt-1 text-[14px] text-ink-2">
+              Call or WhatsApp CMK on {SCHOOL.phone}, or email {SCHOOL.email}.
+            </p>
           </Card>
         </aside>
       </div>

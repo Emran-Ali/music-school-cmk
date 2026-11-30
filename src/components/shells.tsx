@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { teacherName } from "@/lib/catalog";
+import { SCHOOL, teacherName } from "@/lib/catalog";
 import { PARENT_FAMILY, ME_TEACHER } from "@/lib/seed";
 import { HOME, justLoggedOut, login, logout, useSession, type Role } from "@/lib/session";
 import { dispatch, toast, useApp } from "@/lib/store";
@@ -418,9 +418,20 @@ function SiteFooter() {
           <div>
             <p className="text-[14px] font-bold">Support</p>
             <ul className="mt-3 space-y-2.5 text-[14px] text-stone">
+              <li>{SCHOOL.address}</li>
               <li>
-                <a href="mailto:admin@craft-music.com" className="hover:text-brand">
-                  admin@craft-music.com
+                <a href={`tel:${SCHOOL.phone.replace(/\s/g, "")}`} className="hover:text-brand">
+                  {SCHOOL.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${SCHOOL.email}`} className="hover:text-brand">
+                  {SCHOOL.email}
+                </a>
+              </li>
+              <li>
+                <a href={`https://${SCHOOL.website}`} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
+                  {SCHOOL.website}
                 </a>
               </li>
               <li>

@@ -4,8 +4,11 @@ import type { AvailabilityBlock, Discipline, Location, LocationId, Place, Progra
 
 export const SCHOOL = {
   name: "CMK Music School",
-  phone: "0450 090 730",
-  tagline: "Music lessons for kids and adults in Castle Hill & Dural",
+  tagline: "A Pretoria based music school, online and face to face lessons",
+  address: "7 Cobusoord, Airport Road, Pretoria, South Africa",
+  phone: "+27 83 978 1870",
+  email: "cmk.musicschool@gmail.com",
+  website: "cmkmusicschool.co.za",
 };
 
 export const LOCATIONS: Record<LocationId, Location> = {
