@@ -1,4 +1,4 @@
-export type LocationId = "castle-hill" | "dural" | "woodcroft";
+export type LocationId = "pretoria" | "johannesburg" | "in-home";
 /** Where a lesson or an availability block happens. */
 export type Place = LocationId | "online";
 export type Mode = "in-person" | "online";

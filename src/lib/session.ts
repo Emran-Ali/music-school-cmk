@@ -6,7 +6,7 @@ import { useSyncExternalStore } from "react";
 export type Role = "parent" | "teacher";
 export type SessionState = Role | null | "loading";
 
-const KEY = "melodyland-session";
+const KEY = "cmk-session";
 let role: Role | null | undefined;
 let loggedOut = false;
 const listeners = new Set<() => void>();

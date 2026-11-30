@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { DemoAccounts, DemoNotice } from "@/components/auth";
 import { IArrow } from "@/components/icons";
-import { DISCIPLINES, LOCATIONS, LOCATION_IDS, PRICES, TEACHERS } from "@/lib/catalog";
+import { DISCIPLINES, PRICES, TEACHERS, money } from "@/lib/catalog";
 import emblem from "../../../public/brand/emblem.png";
 import heroPhoto from "../../../public/brand/hero-conductor.png";
 import community from "../../../public/brand/journey-community.png";
@@ -17,7 +17,6 @@ const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).jo
 const wrap = "mx-auto w-full max-w-[1440px] px-6 lg:px-[72px]";
 
 const FROM_PRICE = Math.min(...Object.values(PRICES));
-const STUDIO_NAMES = LOCATION_IDS.map((id) => LOCATIONS[id].name);
 
 /** Instruments with at least one teacher, most teachers first. */
 const INSTRUMENTS = DISCIPLINES.map((d) => ({ ...d, count: TEACHERS.filter((t) => t.disciplines.includes(d.id)).length }))
@@ -97,7 +96,7 @@ function Hero() {
             Make real progress with the right music teacher
           </h1>
           <p className="mt-6 max-w-xl text-[17px] leading-[1.55] text-stone lg:text-[19px]">
-            Learn the music you care about with personal lessons that fit your goals and schedule. Meet live online or at a studio near you.
+            Learn the music you care about with personal lessons that fit your goals and schedule. Meet live online, at our Pretoria studio or in your own home.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Action href="/teachers">Browse teachers</Action>
@@ -188,7 +187,7 @@ function Teachers() {
                 <span className="mt-1 text-[13px] text-stone">{t.disciplines.map((d) => DISCIPLINES.find((x) => x.id === d)?.name ?? d).join(" · ")}</span>
                 <span className="min-h-5 flex-1" />
                 <span className="flex items-center justify-between border-t border-night-line pt-3 text-[14px] font-bold">
-                  From ${FROM_PRICE}
+                  From {money(FROM_PRICE)}
                   <IArrow className="h-4 w-4 text-brand transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -245,9 +244,9 @@ function Journey() {
     {
       img: inPerson,
       alt: "A singer performing on stage",
-      title: "In-person lessons",
-      text: `Learn face to face at one of our studios in ${STUDIO_NAMES.slice(0, -1).join(", ")} or ${STUDIO_NAMES.at(-1)}.`,
-      link: { href: "/teachers", label: "Find local teachers" },
+      title: "In-home lessons",
+      text: "Learn in your own space with a teacher who comes to you in the Pretoria area.",
+      link: { href: "/teachers", label: "Find in-home teachers" },
     },
   ];
   return (
@@ -335,7 +334,7 @@ function InstrumentIcon({ group }: { group: string }) {
         <path d="M8 5v14M12 5v14M16 5v14M7 5v7h2M11 5v7h2M15 5v7h2" />
       </>
     ),
-    "Guitar & drums": (
+    "Guitar & bass": (
       <>
         <path d="M14 10l6-6M18 2l4 4" />
         <path d="M11.5 8.5a4 4 0 0 0-5.3.3L4.6 10.4a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6a4 4 0 0 0 .3-5.3" />
@@ -355,17 +354,10 @@ function InstrumentIcon({ group }: { group: string }) {
         <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
       </>
     ),
-    Woodwind: (
+    Drums: (
       <>
-        <path d="M8 3h4M10 3v11a4 4 0 0 0 8 0v-2" />
-        <circle cx="10" cy="7" r=".6" fill="currentColor" />
-        <circle cx="10" cy="10" r=".6" fill="currentColor" />
-      </>
-    ),
-    Brass: (
-      <>
-        <path d="M3 12h12l6-5v10l-6-5" />
-        <path d="M7 12v3M10 12v3" />
+        <ellipse cx="12" cy="9" rx="8" ry="3" />
+        <path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9M7 3l3.5 5M17 3l-3.5 5" />
       </>
     ),
   };

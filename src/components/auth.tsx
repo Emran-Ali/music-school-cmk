@@ -9,17 +9,17 @@ import { Avatar, Button, Modal } from "./ui";
 export const DEMO_ACCOUNTS: { role: Role; name: string; label: string; detail: string; does: string; tone: number }[] = [
   {
     role: "parent",
-    name: "Sarah Nguyen",
+    name: "Thandi Mahlangu",
     label: "Parent or student",
-    detail: "Mum of Ethan (piano) and Mia (guitar)",
+    detail: "Mum of Kabelo (piano) and Amahle (guitar)",
     does: "Book and pay for lessons, move or cancel them, book make-ups, see practice tasks.",
     tone: 0,
   },
   {
     role: "teacher",
-    name: "Ms Sophie Tran",
+    name: "Ms Anneke van der Merwe",
     label: "Teacher",
-    detail: "Piano, Castle Hill and Dural",
+    detail: "Piano, Pretoria studio and in-home",
     does: "See bookings, set weekly hours, handle make-ups and cancellations, set practice.",
     tone: 1,
   },
@@ -50,7 +50,7 @@ export function DemoAccounts({ next, only }: { next?: string | null; only?: Role
           </span>
           <span className="mt-5 flex-1 text-[15px] leading-snug text-ink-2">{a.does}</span>
           <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-bold text-brand-ink">
-            Log in as {a.name.startsWith("Ms") ? "Ms Sophie" : a.name.split(" ")[0]}
+            Log in as {a.name.startsWith("Ms") ? a.name.split(" ").slice(0, 2).join(" ") : a.name.split(" ")[0]}
             <IArrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </span>
         </button>
@@ -92,20 +92,20 @@ export function useBookingGate() {
               router.push(safeNext(path, "parent"));
             }}
           >
-            Log in as Sarah and book
+            Log in as Thandi and book
           </Button>
         </>
       }
     >
       <div className="flex items-center gap-3 rounded-2xl bg-card p-4 ring-1 ring-line">
-        <Avatar name="Sarah Nguyen" tone={0} size={44} />
+        <Avatar name="Thandi Mahlangu" tone={0} size={44} />
         <div>
-          <p className="font-bold">Sarah Nguyen</p>
-          <p className="text-[14px] text-ink-2">Parent of Ethan and Mia · demo account</p>
+          <p className="font-bold">Thandi Mahlangu</p>
+          <p className="text-[14px] text-ink-2">Parent of Kabelo and Amahle · demo account</p>
         </div>
       </div>
       {session === "teacher" && (
-        <p className="mt-3 text-[14px] text-ink-2">You're logged in as Ms Sophie (teacher). Lessons are booked from a parent account, so this switches you over.</p>
+        <p className="mt-3 text-[14px] text-ink-2">You're logged in as Ms Anneke (teacher). Lessons are booked from a parent account, so this switches you over.</p>
       )}
       <p className="mt-4 flex items-center gap-2 text-[13px] text-ink-3">
         <ILock className="h-4 w-4" />

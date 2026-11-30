@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { ICard, ICheck, ILock } from "@/components/icons";
 import { Avatar, BackLink, Button, ButtonLink, Card, EmptyState, Field, Input, Money, PlaceTag } from "@/components/ui";
-import { DISCIPLINE, teacherName, teacherShort } from "@/lib/catalog";
+import { DISCIPLINE, money, teacherName, teacherShort } from "@/lib/catalog";
 import { price, studioFor, weeklyClashes, weeklyDates } from "@/lib/logic";
 import { PARENT_FAMILY } from "@/lib/seed";
 import { dispatch, useApp } from "@/lib/store";
@@ -89,7 +89,7 @@ export default function CheckoutPage() {
                 </>
               )}
             </Button>
-            <p className="mt-3 text-[13px] text-ink-3">Using a Creative Kids voucher? Ask the front desk before you pay.</p>
+            <p className="mt-3 text-[13px] text-ink-3">Prefer to pay by EFT? Ask the front desk for banking details.</p>
           </Card>
         </div>
 
@@ -115,7 +115,7 @@ export default function CheckoutPage() {
                   <span className={skipped.includes(x) ? "text-ink-3 line-through" : ""}>
                     {fmtDay(x)}, {fmtTimeRange(d.start, d.duration)}
                   </span>
-                  <span className="tabular-nums text-ink-2">{skipped.includes(x) ? "Taken" : `$${price(d.duration)}`}</span>
+                  <span className="tabular-nums text-ink-2">{skipped.includes(x) ? "Taken" : `${money(price(d.duration))}`}</span>
                 </li>
               ))}
             </ul>

@@ -193,12 +193,12 @@ export default function ParentProfile() {
 }
 
 function AddStudentModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [f, setF] = useState({ first: "", last: "Nguyen", age: "6", level: "Beginner" });
+  const [f, setF] = useState({ first: "", last: "Mahlangu", age: "6", level: "Beginner" });
   const ok = f.first.trim() && f.last.trim() && Number(f.age) > 0;
   const add = () => {
     dispatch({ type: "addStudent", student: { familyId: PARENT_FAMILY, first: f.first.trim(), last: f.last.trim(), age: Number(f.age), level: f.level } });
     toast(`${f.first.trim()} added`);
-    setF({ first: "", last: "Nguyen", age: "6", level: "Beginner" });
+    setF({ first: "", last: "Mahlangu", age: "6", level: "Beginner" });
     onClose();
   };
   return (

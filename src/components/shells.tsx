@@ -147,7 +147,7 @@ function AccountMenu({ role }: { role: Role }) {
             }}
           >
             <ISwap className="h-4.5 w-4.5 text-ink-2" />
-            Switch to {other === "teacher" ? "teacher (Ms Sophie)" : "parent (Sarah)"}
+            Switch to {other === "teacher" ? "teacher (Ms Anneke)" : "parent (Thandi)"}
           </button>
           <button
             className={item}

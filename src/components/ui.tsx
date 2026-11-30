@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
-import { placeName } from "@/lib/catalog";
+import { money, placeName } from "@/lib/catalog";
 import { initials } from "@/lib/logic";
 import { useToasts } from "@/lib/store";
 import type { Lesson, Place } from "@/lib/types";
-import { IBack, ICheck, IVideo, IX } from "./icons";
+import { IBack, ICheck, IHome, IVideo, IX } from "./icons";
 
 export function cx(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
@@ -181,9 +181,9 @@ export function Tag({ tone = "muted", children, className }: { tone?: Tone; chil
 }
 
 export const PLACE_STYLE: Record<Place, { fg: string; soft: string; dot: string }> = {
-  "castle-hill": { fg: "text-ch", soft: "bg-ch-soft", dot: "bg-ch" },
-  dural: { fg: "text-dural", soft: "bg-dural-soft", dot: "bg-dural" },
-  woodcroft: { fg: "text-wood", soft: "bg-wood-soft", dot: "bg-wood" },
+  pretoria: { fg: "text-pta", soft: "bg-pta-soft", dot: "bg-pta" },
+  johannesburg: { fg: "text-jhb", soft: "bg-jhb-soft", dot: "bg-jhb" },
+  "in-home": { fg: "text-home", soft: "bg-home-soft", dot: "bg-home" },
   online: { fg: "text-online", soft: "bg-online-soft", dot: "bg-online" },
 };
 
@@ -199,7 +199,7 @@ export function PlaceTag({ place, size = "md", className }: { place: Place; size
         className,
       )}
     >
-      {place === "online" ? <IVideo className={size === "md" ? "h-3.5 w-3.5" : "h-3 w-3"} /> : <span className={cx("h-1.5 w-1.5 rounded-full", st.dot)} />}
+      {place === "online" ? <IVideo className={size === "md" ? "h-3.5 w-3.5" : "h-3 w-3"} /> : place === "in-home" ? <IHome className={size === "md" ? "h-3.5 w-3.5" : "h-3 w-3"} /> : <span className={cx("h-1.5 w-1.5 rounded-full", st.dot)} />}
       {placeName(place)}
     </span>
   );
@@ -217,9 +217,9 @@ export function LessonStatusTag({ lesson }: { lesson: Lesson }) {
 
 const TONES = [
   "bg-brand-soft text-brand-ink",
-  "bg-ch-soft text-ch",
-  "bg-dural-soft text-dural",
-  "bg-wood-soft text-wood",
+  "bg-pta-soft text-pta",
+  "bg-jhb-soft text-jhb",
+  "bg-home-soft text-home",
   "bg-online-soft text-online",
   "bg-[#efe6f2] text-[#6b3f7a]",
   "bg-[#f6e7e0] text-[#8a3f22]",
@@ -460,5 +460,5 @@ export function Toaster() {
 }
 
 export function Money({ value }: { value: number }) {
-  return <>${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}</>;
+  return <>{money(value)}</>;
 }

@@ -10,8 +10,8 @@ import { teacherPlaces } from "@/lib/logic";
 import { useApp } from "@/lib/store";
 import type { Place } from "@/lib/types";
 
-const GROUP_LABEL: Record<string, string> = { Keys: "Piano", Voice: "Singing" };
-const PLACE_FILTERS: Place[] = ["castle-hill", "dural", "woodcroft", "online"];
+const GROUP_LABEL: Record<string, string> = { Keys: "Piano" };
+const PLACE_FILTERS: Place[] = ["pretoria", "johannesburg", "in-home", "online"];
 
 export default function TeachersPage() {
   const s = useApp();
@@ -32,7 +32,7 @@ export default function TeachersPage() {
 
   return (
     <>
-      <PageHeader title="Our teachers" sub="Tertiary-trained, experienced teachers across Castle Hill, Dural, Woodcroft and online." />
+      <PageHeader title="Our teachers" sub="Experienced teachers at our Pretoria studio, in Johannesburg, in your home and online." />
 
       <div className="space-y-3">
         <div className="relative max-w-md">

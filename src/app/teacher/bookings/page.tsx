@@ -177,7 +177,7 @@ function WeekView({ lessons, week, setWeek }: { lessons: Lesson[]; week: string;
           })}
         </div>
       </div>
-      <p className="mt-3 text-[13px] text-ink-3">Colours match each place: Castle Hill, Dural, Woodcroft and Online. Make-ups are shown in maroon.</p>
+      <p className="mt-3 text-[13px] text-ink-3">Colours match each place: Pretoria, Johannesburg, In-home and Online. Make-ups are shown in amber.</p>
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { familyStudents } from "@/components/family";
 import { IAlert, IVideo } from "@/components/icons";
 import { SlotPicker, type SlotValue } from "@/components/slot-picker";
 import { Avatar, BackLink, Button, ButtonLink, Card, ChoiceCard, Chip, EmptyState, Money, PlaceTag, Segmented, cx } from "@/components/ui";
-import { DISCIPLINE, PRICES, placeName, teacherName, teacherShort } from "@/lib/catalog";
+import { DISCIPLINE, PRICES, money, placeName, teacherName, teacherShort } from "@/lib/catalog";
 import { openSlots, price, teacherPlaces, weeklyClashes, weeklyDates } from "@/lib/logic";
 import { dispatch, useApp } from "@/lib/store";
 import { LAST_DATE, fmtDay, fmtDayLong, fmtTimeRange } from "@/lib/time";
@@ -47,7 +47,7 @@ export default function BookPage() {
   const onlineOk = !!t && places.includes("online") && !!DISCIPLINE[discipline]?.online;
   const inPerson = places.filter((p) => p !== "online");
   const effMode = mode === "online" && !onlineOk ? "in-person" : mode === "in-person" && inPerson.length === 0 ? "online" : mode;
-  const lengths = t ? (discipline === "early-piano" ? [30] : t.lengths) : [30];
+  const lengths = t ? t.lengths : [30];
   const effDuration = lengths.includes(duration) ? duration : lengths[0];
 
   const slots = useMemo(
@@ -169,14 +169,13 @@ export default function BookPage() {
                 setDuration(Number(v));
                 setSlot(null);
               }}
-              options={lengths.map((l) => ({ value: String(l), label: `${l} min · $${PRICES[l]}` }))}
+              options={lengths.map((l) => ({ value: String(l), label: `${l} min · ${money(PRICES[l])}` }))}
             />
-            {discipline === "early-piano" && <p className="mt-3 text-[13.5px] text-ink-3">Early childhood lessons are 30 minutes.</p>}
           </Step>
 
           <Step n={5} title="How often?">
             <div className="grid gap-2 sm:grid-cols-2" role="radiogroup">
-              <ChoiceCard on={plan === "single"} onClick={() => setPlan("single")} title="Just once" sub={`One lesson, $${price(effDuration)}`} />
+              <ChoiceCard on={plan === "single"} onClick={() => setPlan("single")} title="Just once" sub={`One lesson, ${money(price(effDuration))}`} />
               <ChoiceCard
                 on={plan === "weekly"}
                 onClick={() => setPlan("weekly")}

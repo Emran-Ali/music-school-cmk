@@ -313,7 +313,7 @@ function reduce(prev: AppState, a: Action): AppState {
 
 /* ---------- External store (persists to localStorage) ---------- */
 
-const KEY = "melodyland-app";
+const KEY = "cmk-app";
 const serverState = createSeed();
 let state: AppState = serverState;
 let loaded = false;

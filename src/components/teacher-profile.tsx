@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { DISCIPLINE, PROGRAM, PRICES, placeName, teacherName } from "@/lib/catalog";
+import { DISCIPLINE, PROGRAM, PRICES, money, placeName, teacherName } from "@/lib/catalog";
 import { teacherPlaces } from "@/lib/logic";
 import { useApp } from "@/lib/store";
 import { DOW_LONG, fmtTime } from "@/lib/time";
@@ -70,7 +70,7 @@ export function TeacherProfileView({ teacher: t, aside }: { teacher: Teacher; as
             <dt className="text-ink-3">Lesson types</dt>
             <dd className="font-bold">{[t.offersInPerson && "In person", t.offersOnline && "Online"].filter(Boolean).join(" and ") || "Not taking bookings"}</dd>
             <dt className="text-ink-3">Lengths</dt>
-            <dd className="font-bold">{t.lengths.map((l) => `${l} min ($${PRICES[l]})`).join(", ")}</dd>
+            <dd className="font-bold">{t.lengths.map((l) => `${l} min (${money(PRICES[l])})`).join(", ")}</dd>
           </dl>
         </Card>
 

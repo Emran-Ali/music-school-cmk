@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-AU" className={`${leagueGothic.variable} ${dmSans.variable}`}>
+    <html lang="en-ZA" className={`${leagueGothic.variable} ${dmSans.variable}`}>
       <body>{children}</body>
     </html>
   );

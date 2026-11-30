@@ -146,7 +146,7 @@ export function initials(name: string) {
 export function teacherPlaces(s: AppState, teacherId: string): Place[] {
   const t = s.teachers[teacherId];
   const set = new Set(s.availability.filter((b) => b.teacherId === teacherId).map((b) => b.place));
-  return (["castle-hill", "dural", "woodcroft", "online"] as Place[]).filter(
+  return (["pretoria", "johannesburg", "in-home", "online"] as Place[]).filter(
     (p) => set.has(p) && (p === "online" ? t.offersOnline : t.offersInPerson),
   );
 }
