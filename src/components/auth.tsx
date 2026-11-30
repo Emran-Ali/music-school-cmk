@@ -40,16 +40,16 @@ export function DemoAccounts({ next, only }: { next?: string | null; only?: Role
           }}
           className="group flex flex-col rounded-3xl bg-card p-6 text-left ring-1 ring-line transition-colors hover:ring-brand sm:p-7"
         >
-          <span className="text-[14px] font-bold text-brand">{a.label}</span>
+          <span className="text-[14px] font-bold text-brand-ink">{a.label}</span>
           <span className="mt-4 flex items-center gap-3">
             <Avatar name={a.name} tone={a.tone} size={52} />
             <span>
-              <span className="block font-display text-[21px] font-bold leading-tight">{a.name}</span>
+              <span className="block font-display text-[25px] font-bold leading-tight">{a.name}</span>
               <span className="block text-[14.5px] text-ink-2">{a.detail}</span>
             </span>
           </span>
           <span className="mt-5 flex-1 text-[15px] leading-snug text-ink-2">{a.does}</span>
-          <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-bold text-brand">
+          <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-bold text-brand-ink">
             Log in as {a.name.startsWith("Ms") ? "Ms Sophie" : a.name.split(" ")[0]}
             <IArrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </span>
@@ -131,15 +131,25 @@ export function DemoNotice() {
     setDismissed(true);
   };
   return (
-    <Modal open={mounted && !dismissed} onClose={close} plain title="Welcome, Melinda" footer={<Button onClick={close}>Got it</Button>}>
+    <Modal
+      open={mounted && !dismissed}
+      onClose={close}
+      plain
+      title="Welcome"
+      footer={
+        <Button onClick={close}>
+          Got it <IArrow className="h-4 w-4" />
+        </Button>
+      }
+    >
       <p className="text-[16px] leading-relaxed text-ink">
-        <span className="font-bold">Built by MVP Craft</span> · A demonstration prepared for Melody Land Music School. All names, bookings and payments shown are sample data.
+        <span className="font-bold">Built by MVP Craft</span> · A demonstration prepared for CMK Music School. All names, bookings and payments shown are sample data.
       </p>
       <a
         href="https://mvpcraft.dev"
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 inline-block text-[15px] font-bold text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand"
+        className="mt-3 inline-block text-[15px] font-bold text-brand-ink underline decoration-brand-ink/30 underline-offset-4 hover:decoration-brand-ink"
       >
         mvpcraft.dev
       </a>

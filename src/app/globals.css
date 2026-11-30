@@ -1,32 +1,54 @@
 @import "tailwindcss";
 
 /*
-  Theme taken from melodylandmusic.com.au:
-  maroon #800000 (buttons), red #AB1616 (accents), slate #455A64, Cabin for headings, Lato for body.
+  Theme from the CMK Music School web style guide (Figma):
+  black ink #060606, parchment #E3DDD1, paper #F4F0E8, deep ochre #553600, amber #E28E00, emblem ivory #F4DFB3.
+  League Gothic for headlines, DM Sans for reading, navigation and controls. Square corners.
 */
 @theme inline {
-  --font-sans: var(--font-lato), "Lato", Arial, sans-serif;
-  --font-display: var(--font-cabin), "Cabin", Arial, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", Arial, sans-serif;
+  --font-display: var(--font-league-gothic), "League Gothic", "Arial Narrow", sans-serif;
 
-  --color-brand: #800000;
-  --color-brand-hover: #6c0a0a;
-  --color-brand-red: #ab1616;
-  --color-brand-soft: #f7eded;
-  --color-brand-line: #e8cfcf;
+  /* Amber marks the main action. Text on amber is black ink. */
+  --color-brand: #e28e00;
+  --color-brand-hover: #c97e00;
+  --color-on-brand: #060606;
+  /* Amber is too light for text on light surfaces; this darker amber is used for text instead. */
+  --color-brand-ink: #8a5600;
+  --color-brand-red: #a3361c;
+  --color-brand-soft: #f6e6c4;
+  --color-brand-line: #e9c98c;
 
-  --color-paper: #faf7f2;
-  --color-card: #ffffff;
-  --color-line: #ebe5db;
-  --color-line-strong: #d9d1c5;
-  --color-ink: #262220;
-  --color-ink-2: #5d5650;
-  --color-ink-3: #938a81;
+  /* Raw brand colours for the marketing pages and dark surfaces */
+  --color-ochre: #553600;
+  --color-ivory: #f4dfb3;
+  --color-parchment: #e3ddd1;
+  --color-night: #060606;
+  --color-night-2: #161411;
+  --color-night-line: #2c2823;
+  --color-stone: #a89e8d;
+
+  --color-paper: #f4f0e8;
+  --color-card: #fffdf8;
+  --color-line: #e3ddd1;
+  --color-line-strong: #c9beac;
+  --color-ink: #060606;
+  --color-ink-2: #5a5247;
+  --color-ink-3: #857a68;
+
+  /* The style guide uses square corners; keep a hint of rounding on app controls. */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
+  --radius-3xl: 6px;
 
   /* Places, always shown with their name */
   --color-ch: #1c6a72;
   --color-ch-soft: #e1eeee;
-  --color-dural: #95580f;
-  --color-dural-soft: #f4e9d8;
+  --color-dural: #8a4b14;
+  --color-dural-soft: #f3e3d3;
   --color-wood: #5a6a1c;
   --color-wood-soft: #ecefd9;
   --color-online: #455a64;
@@ -38,9 +60,19 @@
   --color-warn-soft: #fbefd5;
 }
 
+/* League Gothic has a single weight, so stop browsers faking bold. Unlayered, so it beats font-bold. */
+.font-display {
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
 html,
 body {
   min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {

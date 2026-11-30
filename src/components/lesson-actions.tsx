@@ -164,7 +164,7 @@ export function CancelModal({
         <div className="rounded-xl bg-warn-soft p-4 text-[14.5px] leading-snug text-warn">
           <p className="font-bold">Less than {t.noticeHours} hours' notice</p>
           <p className="mt-1">
-            Under Melody Land's policy, lessons cancelled this late can't be made up. You can still cancel so {teacherShort(t)} knows {student.first} won't be there.
+            Under CMK's policy, lessons cancelled this late can't be made up. You can still cancel so {teacherShort(t)} knows {student.first} won't be there.
           </p>
         </div>
       ) : (
@@ -183,7 +183,7 @@ export function CancelModal({
             <p className="mt-4 text-[14px] text-ink-2">
               Rather move it?{" "}
               <button
-                className="font-bold text-brand underline decoration-brand/30 underline-offset-4"
+                className="font-bold text-brand-ink underline decoration-brand-ink/30 underline-offset-4"
                 onClick={() => {
                   onClose();
                   onReschedule();

@@ -37,7 +37,7 @@ export function PracticeWorkspace({ studentId }: { studentId?: string }) {
               <Link key={id} href={`/teacher/practice/${id}`} className={cx("flex items-center gap-3 px-4 py-3 transition-colors", id === studentId ? "bg-brand-soft" : "hover:bg-black/[0.02]")}>
                 <Avatar name={`${st.first} ${st.last}`} tone={st.first.length} size={36} />
                 <span className="min-w-0 flex-1">
-                  <span className={cx("block truncate text-[14.5px] font-bold", id === studentId && "text-brand")}>
+                  <span className={cx("block truncate text-[14.5px] font-bold", id === studentId && "text-brand-ink")}>
                     {st.first} {st.last}
                   </span>
                   <span className="text-[12.5px] text-ink-3">{active ? `${active} ${active === 1 ? "task" : "tasks"}` : "No tasks"}</span>
@@ -80,13 +80,13 @@ function StudentPractice({ studentId }: { studentId: string }) {
 
   return (
     <div className="space-y-5">
-      <Link href="/teacher/practice" className="-ml-1 inline-flex items-center gap-1 text-[14px] font-bold text-ink-2 hover:text-brand lg:hidden">
+      <Link href="/teacher/practice" className="-ml-1 inline-flex items-center gap-1 text-[14px] font-bold text-ink-2 hover:text-brand-ink lg:hidden">
         <IBack className="h-4 w-4" /> All students
       </Link>
       <div className="flex flex-wrap items-center gap-4">
         <Avatar name={`${st.first} ${st.last}`} tone={st.first.length} size={56} />
         <div className="min-w-0 flex-1 basis-[220px]">
-          <h1 className="font-display text-[26px] font-bold leading-tight">
+          <h1 className="font-display text-[30px] font-bold leading-tight">
             {st.first} {st.last}
           </h1>
           <p className="text-[14.5px] text-ink-2">
@@ -103,7 +103,7 @@ function StudentPractice({ studentId }: { studentId: string }) {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[13.5px] font-bold text-ink-2">Practice, last 7 days</p>
-            <p className="mt-1 font-display text-[30px] font-bold leading-none">
+            <p className="mt-1 font-display text-[34px] font-bold leading-none">
               {total} <span className="text-[16px] text-ink-3">min</span>
             </p>
           </div>
@@ -167,7 +167,7 @@ function TaskCard({ task, onEdit }: { task: PracticeTask; onEdit: () => void }) 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-display text-[18px] font-bold leading-snug">{task.title}</p>
+            <p className="font-display text-[22px] font-bold leading-snug">{task.title}</p>
             <DueTag task={task} />
           </div>
           <p className="mt-1 text-[14.5px] leading-snug text-ink-2">{task.details}</p>
@@ -359,7 +359,7 @@ function TaskModal({ studentId, task, onClose }: { studentId: string; task: Prac
         ))}
         <button
           onClick={() => setF({ ...f, resources: [...f.resources, { id: `r-${f.resources.length}-${f.title.length}-${Math.round(Math.random() * 1e6)}`, label: "", kind: "video" }] })}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-[14px] font-bold text-brand hover:bg-brand-soft"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-[14px] font-bold text-brand-ink hover:bg-brand-soft"
         >
           <IPlus className="h-4 w-4" /> Add video, sheet music or recording
         </button>

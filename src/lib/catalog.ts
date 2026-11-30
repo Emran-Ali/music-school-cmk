@@ -1,9 +1,9 @@
 import type { AvailabilityBlock, Discipline, Location, LocationId, Place, Program, Teacher } from "./types";
 
-// School facts from melodylandmusic.com.au. Teachers, families and students are invented for the demo.
+// Studio details, teachers, families and students are invented for the demo.
 
 export const SCHOOL = {
-  name: "Melody Land Music School",
+  name: "CMK Music School",
   phone: "0450 090 730",
   tagline: "Music lessons for kids and adults in Castle Hill & Dural",
 };
@@ -88,7 +88,7 @@ export const TEACHERS: Teacher[] = [
     first: "Sophie",
     last: "Tran",
     headline: "Classical piano, AMEB and HSC",
-    bio: "I've taught piano at Melody Land for nine years, from first lessons right through to AMEB Grade 8 and HSC performance. Lessons are calm and structured: good technique first, then pieces each student is excited to play. I especially enjoy getting nervous students ready for their exams.",
+    bio: "I've taught piano at CMK for nine years, from first lessons right through to AMEB Grade 8 and HSC performance. Lessons are calm and structured: good technique first, then pieces each student is excited to play. I especially enjoy getting nervous students ready for their exams.",
     disciplines: ["piano", "theory"],
     programs: ["ameb", "hsc", "advanced", "tag"],
     styles: ["Traditional", "Classical", "Russian (European) method"],

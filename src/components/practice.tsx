@@ -21,7 +21,7 @@ export function ResourceList({ items }: { items: Resource[] }) {
           <button
             key={r.id}
             onClick={() => toast(`Opening "${r.label}" (demo file)`)}
-            className="inline-flex h-9 items-center gap-2 rounded-xl bg-paper px-3 text-[13.5px] font-bold text-ink hover:bg-brand-soft hover:text-brand"
+            className="inline-flex h-9 items-center gap-2 rounded-xl bg-paper px-3 text-[13.5px] font-bold text-ink hover:bg-brand-soft hover:text-brand-ink"
           >
             <Icon className="h-4 w-4" />
             {r.label}
@@ -42,7 +42,7 @@ export function WeekDots({ task }: { task: PracticeTask }) {
         const mins = s.logs.filter((g) => g.taskId === task.id && g.date === d).reduce((a, g) => a + g.minutes, 0);
         return (
           <span key={d} className="flex flex-col items-center gap-1" title={`${fmtDay(d)}: ${mins} min`}>
-            <span className={cx("flex h-7 w-7 items-center justify-center rounded-full text-[10.5px] font-bold", mins ? "bg-brand text-white" : "bg-black/[0.05] text-ink-3")}>
+            <span className={cx("flex h-7 w-7 items-center justify-center rounded-full text-[10.5px] font-bold", mins ? "bg-brand text-on-brand" : "bg-black/[0.05] text-ink-3")}>
               {mins || ""}
             </span>
             <span className="text-[10.5px] text-ink-3">{DOW[weekday(d) - 1][0]}</span>
@@ -122,7 +122,7 @@ export function LogPracticeModal({ task, open, onClose }: { task: PracticeTask; 
         <button aria-label="Less" onClick={() => setMinutes(Math.max(5, minutes - 5))} className="flex h-11 w-11 items-center justify-center rounded-xl bg-card ring-1 ring-line-strong">
           <IMinus className="h-5 w-5" />
         </button>
-        <span className="w-20 text-center font-display text-[28px] font-bold tabular-nums">{minutes}</span>
+        <span className="w-20 text-center font-display text-[32px] font-bold tabular-nums">{minutes}</span>
         <button aria-label="More" onClick={() => setMinutes(Math.min(120, minutes + 5))} className="flex h-11 w-11 items-center justify-center rounded-xl bg-card ring-1 ring-line-strong">
           <IPlus className="h-5 w-5" />
         </button>

@@ -51,7 +51,7 @@ export default function TeacherDashboard() {
           <section>
             <SectionTitle
               action={
-                <Link href="/teacher/bookings" className="inline-flex items-center gap-1 text-[14px] font-bold text-brand hover:underline">
+                <Link href="/teacher/bookings" className="inline-flex items-center gap-1 text-[14px] font-bold text-brand-ink hover:underline">
                   All bookings <IArrow className="h-4 w-4" />
                 </Link>
               }
@@ -133,7 +133,7 @@ export default function TeacherDashboard() {
           <section>
             <SectionTitle
               action={
-                <Link href="/teacher/practice" className="inline-flex items-center gap-1 text-[14px] font-bold text-brand hover:underline">
+                <Link href="/teacher/practice" className="inline-flex items-center gap-1 text-[14px] font-bold text-brand-ink hover:underline">
                   Practice corner <IArrow className="h-4 w-4" />
                 </Link>
               }

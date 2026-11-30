@@ -48,7 +48,7 @@ export default function ParentPractice() {
               <div className="mb-3 flex flex-wrap items-center gap-3">
                 <Avatar name={teacherName(t)} tone={t.tone} size={40} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-[18px] font-bold leading-tight">{teacherName(t)}</p>
+                  <p className="font-display text-[22px] font-bold leading-tight">{teacherName(t)}</p>
                   <p className="text-[13.5px] text-ink-2">
                     {disc}
                     {next ? ` · next lesson ${relDay(next.date) === fmtDay(next.date) ? fmtDay(next.date) : relDay(next.date)}, ${fmtTime(next.start)}` : ""}
@@ -95,7 +95,7 @@ function TaskCard({ task }: { task: PracticeTask }) {
   return (
     <Card className="flex flex-col">
       <div className="flex items-start justify-between gap-3">
-        <p className="font-display text-[17px] font-bold leading-snug">{task.title}</p>
+        <p className="font-display text-[21px] font-bold leading-snug">{task.title}</p>
         <DueTag task={task} />
       </div>
       <p className="mt-1.5 text-[14.5px] leading-snug text-ink-2">{task.details}</p>

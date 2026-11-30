@@ -45,7 +45,7 @@ export default function ParentHome() {
             return (
               <div key={m.id} className="rise flex flex-col gap-3 rounded-2xl bg-brand-soft p-4 sm:flex-row sm:items-center sm:p-5">
                 <div className="flex-1">
-                  <p className="font-bold text-brand">
+                  <p className="font-bold text-brand-ink">
                     {s.students[m.studentId].first} has a make-up lesson to book
                   </p>
                   <p className="mt-0.5 text-[14.5px] text-ink-2">
@@ -91,7 +91,7 @@ export default function ParentHome() {
                     </p>
                     <Tag tone={next.kind === "make-up" ? "brand" : "muted"}>{next.kind === "make-up" ? "Make-up" : until(next.date, next.start)}</Tag>
                   </div>
-                  <Link href={`/parent/lessons/${next.id}`} className="mt-1 block font-display text-[22px] font-bold leading-snug hover:text-brand">
+                  <Link href={`/parent/lessons/${next.id}`} className="mt-1 block font-display text-[26px] font-bold leading-snug hover:text-brand-ink">
                     {fmtDay(next.date)}, {fmtTime(next.start)}
                   </Link>
                   <p className="text-[14.5px] text-ink-2">
@@ -115,7 +115,7 @@ export default function ParentHome() {
         <section>
           <SectionTitle
             action={
-              <Link href="/parent/lessons" className="inline-flex items-center gap-1 text-[14px] font-bold text-brand hover:underline">
+              <Link href="/parent/lessons" className="inline-flex items-center gap-1 text-[14px] font-bold text-brand-ink hover:underline">
                 All lessons <IArrow className="h-4 w-4" />
               </Link>
             }
@@ -136,7 +136,7 @@ export default function ParentHome() {
         <section>
           <SectionTitle
             action={
-              <Link href="/parent/practice" className="inline-flex items-center gap-1 text-[14px] font-bold text-brand hover:underline">
+              <Link href="/parent/practice" className="inline-flex items-center gap-1 text-[14px] font-bold text-brand-ink hover:underline">
                 Practice corner <IArrow className="h-4 w-4" />
               </Link>
             }

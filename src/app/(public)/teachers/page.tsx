@@ -74,7 +74,7 @@ export default function TeachersPage() {
               <Link href={`/teachers/${t.id}`} className="flex items-center gap-3">
                 <Avatar name={teacherName(t)} tone={t.tone} size={52} />
                 <div className="min-w-0">
-                  <p className="font-display text-[18px] font-bold leading-tight hover:text-brand">{teacherName(t)}</p>
+                  <p className="font-display text-[22px] font-bold leading-tight hover:text-brand-ink">{teacherName(t)}</p>
                   <p className="mt-0.5 line-clamp-2 text-[13.5px] leading-snug text-ink-2">{t.headline}</p>
                 </div>
               </Link>

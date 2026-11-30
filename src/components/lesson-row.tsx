@@ -22,7 +22,7 @@ export function LessonRow({ lesson, href, view, showDate = true }: { lesson: Les
       {showDate ? (
         <div className={cx("flex w-12 shrink-0 flex-col items-center leading-none", cancelled && "opacity-50")}>
           <span className="text-[12px] font-bold text-ink-3">{DOW[weekday(lesson.date) - 1]}</span>
-          <span className="mt-1 font-display text-[24px] font-bold">{dt.getDate()}</span>
+          <span className="mt-1 font-display text-[28px] font-bold">{dt.getDate()}</span>
           <span className="mt-0.5 text-[12px] text-ink-3">{fmtDateShort(lesson.date).split(" ")[1]}</span>
         </div>
       ) : (

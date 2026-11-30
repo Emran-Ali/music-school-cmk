@@ -136,7 +136,7 @@ function WeekView({ lessons, week, setWeek }: { lessons: Lesson[]; week: string;
           Week {termWeek(week)} · {fmtDateShort(week)} to {fmtDateShort(days[6])}
         </p>
         {week !== mondayOf(TODAY) && (
-          <button onClick={() => setWeek(mondayOf(TODAY))} className="ml-auto text-[14px] font-bold text-brand hover:underline">
+          <button onClick={() => setWeek(mondayOf(TODAY))} className="ml-auto text-[14px] font-bold text-brand-ink hover:underline">
             This week
           </button>
         )}
@@ -148,8 +148,8 @@ function WeekView({ lessons, week, setWeek }: { lessons: Lesson[]; week: string;
             return (
               <div key={d} className={cx("min-h-[420px]", i > 0 && "border-l border-line", d === TODAY && "bg-brand-soft/40")}>
                 <div className="px-3 py-3">
-                  <p className={cx("text-[13px] font-bold", d === TODAY ? "text-brand" : "text-ink-3")}>{DOW[i]}</p>
-                  <p className="font-display text-[18px] font-bold">{fmtDateShort(d)}</p>
+                  <p className={cx("text-[13px] font-bold", d === TODAY ? "text-brand-ink" : "text-ink-3")}>{DOW[i]}</p>
+                  <p className="font-display text-[22px] font-bold">{fmtDateShort(d)}</p>
                 </div>
                 <div className="space-y-1.5 px-2 pb-3">
                   {items.length === 0 && <p className="px-1 text-[12.5px] text-ink-3">No lessons</p>}
@@ -160,11 +160,11 @@ function WeekView({ lessons, week, setWeek }: { lessons: Lesson[]; week: string;
                       <Link
                         key={l.id}
                         href={`/teacher/bookings/${l.id}`}
-                        className={cx("block rounded-lg px-2 py-1.5 text-[12.5px] leading-tight transition-opacity hover:opacity-80", cancelled ? "bg-black/[0.03] text-ink-3" : l.kind === "make-up" ? "bg-brand text-white" : `${st.soft} text-ink`)}
+                        className={cx("block rounded-lg px-2 py-1.5 text-[12.5px] leading-tight transition-opacity hover:opacity-80", cancelled ? "bg-black/[0.03] text-ink-3" : l.kind === "make-up" ? "bg-brand text-on-brand" : `${st.soft} text-ink`)}
                       >
                         <span className={cx("block font-bold tabular-nums", cancelled && "line-through")}>{fmtTime(l.start)}</span>
                         <span className={cx("block truncate", cancelled && "line-through")}>{studentShortName(s.students[l.studentId])}</span>
-                        <span className={cx("block truncate text-[11px]", l.kind === "make-up" && !cancelled ? "text-white/80" : "text-ink-3")}>
+                        <span className={cx("block truncate text-[11px]", l.kind === "make-up" && !cancelled ? "text-on-brand/70" : "text-ink-3")}>
                           {l.kind === "make-up" ? "Make-up · " : ""}
                           {placeName(l.place)}
                         </span>

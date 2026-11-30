@@ -52,7 +52,7 @@ export default function TeacherBookingDetail() {
               {l.kind === "casual" && <Tag>One-off</Tag>}
               {l.kind === "regular" && l.status === "booked" && <Tag>Weekly</Tag>}
             </div>
-            <h1 className={`mt-2 font-display text-[28px] font-bold leading-tight ${l.status === "cancelled" ? "text-ink-3 line-through decoration-ink-3/40" : ""}`}>
+            <h1 className={`mt-2 font-display text-[32px] font-bold leading-tight ${l.status === "cancelled" ? "text-ink-3 line-through decoration-ink-3/40" : ""}`}>
               {st.first} {st.last}
             </h1>
             <p className="mt-1 text-[17px]">
@@ -79,7 +79,7 @@ export default function TeacherBookingDetail() {
                 {owed?.status === "booked" && owed.lessonId && (
                   <p className="mt-1 text-ink-2">
                     Make-up booked:{" "}
-                    <Link href={`/teacher/bookings/${owed.lessonId}`} className="font-bold text-brand underline decoration-brand/30 underline-offset-4">
+                    <Link href={`/teacher/bookings/${owed.lessonId}`} className="font-bold text-brand-ink underline decoration-brand-ink/30 underline-offset-4">
                       {(() => {
                         const m = s.lessons.find((x) => x.id === owed.lessonId);
                         return m ? `${fmtDay(m.date)}, ${fmtTime(m.start)}` : "view";

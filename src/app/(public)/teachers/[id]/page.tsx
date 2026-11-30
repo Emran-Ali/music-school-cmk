@@ -37,7 +37,7 @@ export default function TeacherProfilePage() {
         <TeacherProfileView teacher={t} />
         <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <Card>
-            <p className="font-display text-[18px] font-bold">Book with {teacherShort(t)}</p>
+            <p className="font-display text-[22px] font-bold">Book with {teacherShort(t)}</p>
             <p className="mt-1 text-[14px] text-ink-2">
               {t.disciplines.map((d) => DISCIPLINE[d]?.name).join(", ")}. In person{t.offersOnline ? " or online" : ""}.
             </p>

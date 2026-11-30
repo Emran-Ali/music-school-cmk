@@ -14,7 +14,7 @@ export function LessonHistory({ lesson }: { lesson: Lesson }) {
           : lesson.kind === "make-up" && !lesson.history.length
             ? "Make-up lesson"
             : null,
-      by: "Melody Land",
+      by: "CMK Music School",
       when: "",
     },
     ...lesson.history.map((h, i) => ({ key: String(i), text: h.text, by: h.by, when: fmtStamp(h) })),

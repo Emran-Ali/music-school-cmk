@@ -54,13 +54,13 @@ export function SlotPicker({
               onClick={() => setPicked(d)}
               className={cx(
                 "flex w-[74px] shrink-0 flex-col items-center rounded-xl py-2.5 transition-colors",
-                on ? "bg-brand text-white" : "bg-card ring-1 ring-line hover:ring-line-strong",
+                on ? "bg-brand text-on-brand" : "bg-card ring-1 ring-line hover:ring-line-strong",
                 !open && !on && "opacity-55",
               )}
             >
-              <span className={cx("text-[12px] font-bold", on ? "text-white/80" : "text-ink-3")}>{DOW[weekday(d) - 1]}</span>
+              <span className={cx("text-[12px] font-bold", on ? "text-on-brand/70" : "text-ink-3")}>{DOW[weekday(d) - 1]}</span>
               <span className="text-[15px] font-bold">{fmtDateShort(d)}</span>
-              <span className={cx("mt-0.5 text-[11.5px]", on ? "text-white/80" : "text-ink-3")}>{open ? `${open} open` : "Full"}</span>
+              <span className={cx("mt-0.5 text-[11.5px]", on ? "text-on-brand/70" : "text-ink-3")}>{open ? `${open} open` : "Full"}</span>
             </button>
           );
         })}

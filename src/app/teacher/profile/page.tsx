@@ -66,7 +66,7 @@ export default function TeacherProfilePage() {
         <div className={view === "preview" ? "hidden xl:block" : ""}>
           <div className="space-y-4">
             <Card className="space-y-4">
-              <p className="font-display text-[17px] font-bold">About you</p>
+              <p className="font-display text-[21px] font-bold">About you</p>
               <div className="grid gap-4 sm:grid-cols-[100px_1fr_1fr]">
                 <Field label="Title">
                   <Select value={t.title} onChange={(e) => set({ title: e.target.value })}>
@@ -99,7 +99,7 @@ export default function TeacherProfilePage() {
             </Card>
 
             <Card className="space-y-4">
-              <p className="font-display text-[17px] font-bold">What you teach</p>
+              <p className="font-display text-[21px] font-bold">What you teach</p>
               {DISCIPLINE_GROUPS.map((g) => (
                 <div key={g}>
                   <p className="mb-2 text-[13px] font-bold text-ink-3">{g === "Keys" ? "Piano" : g === "Voice" ? "Singing" : g}</p>
@@ -116,7 +116,7 @@ export default function TeacherProfilePage() {
             </Card>
 
             <Card className="space-y-4">
-              <p className="font-display text-[17px] font-bold">Programs and styles</p>
+              <p className="font-display text-[21px] font-bold">Programs and styles</p>
               <div className="flex flex-wrap gap-2">
                 {PROGRAMS.map((p) => (
                   <Chip key={p.id} on={t.programs.includes(p.id)} onClick={() => set({ programs: toggle(t.programs, p.id) })}>
@@ -131,7 +131,7 @@ export default function TeacherProfilePage() {
             </Card>
 
             <Card className="space-y-4">
-              <p className="font-display text-[17px] font-bold">Languages</p>
+              <p className="font-display text-[21px] font-bold">Languages</p>
               <div className="flex flex-wrap gap-2">
                 {LANGUAGES.map((l) => (
                   <Chip key={l} on={t.languages.includes(l)} onClick={() => set({ languages: toggle(t.languages, l) })}>
@@ -142,7 +142,7 @@ export default function TeacherProfilePage() {
             </Card>
 
             <Card className="space-y-3">
-              <p className="font-display text-[17px] font-bold">Qualifications</p>
+              <p className="font-display text-[21px] font-bold">Qualifications</p>
               <TagEditor items={t.qualifications} value={qual} setValue={setQual} onChange={(qualifications) => set({ qualifications })} placeholder="Add a qualification" list />
             </Card>
           </div>

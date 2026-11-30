@@ -8,7 +8,7 @@ import { PARENT_FAMILY, ME_TEACHER } from "@/lib/seed";
 import { HOME, justLoggedOut, login, logout, useSession, type Role } from "@/lib/session";
 import { dispatch, toast, useApp } from "@/lib/store";
 import { TODAY, fmtDayLong, fmtStamp, termWeek } from "@/lib/time";
-import { IBell, ICalendar, IClock, IHome, INote, IRefresh, ISwap, IUser, IUsers, IX } from "./icons";
+import { IArrow, IBell, ICalendar, IClock, IHome, IMenu, INote, IRefresh, ISwap, IUser, IUsers, IX } from "./icons";
 import { Avatar, ButtonLink, Toaster, Wordmark, cx } from "./ui";
 
 type NavItem = { href: string; label: string; short?: string; icon: (p: { className?: string }) => ReactNode; exact?: boolean };
@@ -37,7 +37,7 @@ function useActive() {
 
 function HomeLink({ size = "md" }: { size?: "sm" | "md" }) {
   return (
-    <Link href="/" aria-label="Melody Land Music School home" className="shrink-0">
+    <Link href="/" aria-label="CMK Music School home" className="shrink-0">
       <Wordmark size={size} />
     </Link>
   );
@@ -73,18 +73,18 @@ function NoticeBell({ to }: { to: string }) {
           setOpen(!open);
           if (!open && unread) setTimeout(() => dispatch({ type: "readNotices", to }), 1500);
         }}
-        className="relative flex h-10 w-10 items-center justify-center rounded-full text-ink-2 hover:bg-black/[0.05] hover:text-ink"
+        className="relative flex h-10 w-10 items-center justify-center rounded-full text-parchment/80 hover:bg-white/10 hover:text-parchment"
       >
         <IBell />
         {unread > 0 && (
-          <span className="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">
+          <span className="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-on-brand">
             {unread}
           </span>
         )}
       </button>
       {open && (
         <div className={cx(popCls, "w-[min(380px,calc(100vw-24px))]")}>
-          <p className="px-4 pb-2 pt-4 font-display text-[17px] font-bold">Notifications</p>
+          <p className="px-4 pb-2 pt-4 font-display text-[21px] font-bold">Notifications</p>
           <div className="max-h-[420px] overflow-y-auto pb-2">
             {list.length === 0 && <p className="px-4 py-6 text-[14px] text-ink-3">Nothing yet.</p>}
             {list.slice(0, 20).map((n) => {
@@ -127,9 +127,9 @@ function AccountMenu({ role }: { role: Role }) {
 
   return (
     <div ref={ref} className="relative">
-      <button onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full py-1 pl-1 pr-1 hover:bg-black/[0.05] sm:pr-3" aria-label="Account menu">
+      <button onClick={() => setOpen(!open)} className="flex items-center gap-2 rounded-full py-1 pl-1 pr-1 hover:bg-white/10 sm:pr-3" aria-label="Account menu">
         <Avatar name={name} tone={tone} size={34} />
-        <span className="hidden text-[14px] font-bold sm:block">{role === "parent" ? name.split(" ")[0] : name.replace(` ${s.teachers[ME_TEACHER].last}`, "")}</span>
+        <span className="hidden text-[14px] font-bold text-parchment sm:block">{role === "parent" ? name.split(" ")[0] : name.replace(` ${s.teachers[ME_TEACHER].last}`, "")}</span>
       </button>
       {open && (
         <div className={cx(popCls, "w-72 p-2")}>
@@ -204,12 +204,12 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
 
   return (
     <div className="min-h-screen">
-      <header className="fixed inset-x-0 top-0 z-30 h-16 bg-card">
+      <header className="fixed inset-x-0 top-0 z-30 h-16 bg-night">
         <div className="flex h-full items-center gap-6 px-4 sm:px-6">
           <div className="lg:w-[216px]">
             <HomeLink />
           </div>
-          <p className="hidden text-[14px] text-ink-2 md:block">
+          <p className="hidden text-[14px] text-stone md:block">
             {fmtDayLong(TODAY)} · Term 4, Week {termWeek(TODAY)}
           </p>
           <div className="ml-auto flex items-center gap-1.5">
@@ -242,7 +242,7 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
                 href={n.href}
                 className={cx(
                   "flex h-11 items-center gap-3 rounded-xl px-3 text-[14.5px] font-bold transition-colors",
-                  on ? "bg-brand-soft text-brand" : "text-ink-2 hover:bg-black/[0.04] hover:text-ink",
+                  on ? "bg-brand-soft text-brand-ink" : "text-ink-2 hover:bg-black/[0.04] hover:text-ink",
                 )}
               >
                 <Icon className="h-5 w-5" />
@@ -264,7 +264,7 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
             const on = isActive(n);
             const Icon = n.icon;
             return (
-              <Link key={n.href} href={n.href} className={cx("flex h-16 flex-col items-center justify-center gap-1 text-[11.5px] font-bold", on ? "text-brand" : "text-ink-3")}>
+              <Link key={n.href} href={n.href} className={cx("flex h-16 flex-col items-center justify-center gap-1 text-[11.5px] font-bold", on ? "text-brand-ink" : "text-ink-3")}>
                 <span className={cx("flex h-7 w-12 items-center justify-center rounded-full", on && "bg-brand-soft")}>
                   <Icon className="h-5 w-5" />
                 </span>
@@ -279,53 +279,163 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
   );
 }
 
-/* ---------- Public shell (home, teachers, login) ---------- */
+/* ---------- Public shell (home, teachers, login): black bar and footer from the CMK style guide ---------- */
+
+const PUBLIC_LINKS = [
+  { href: "/#how-it-works", label: "How lessons work" },
+  { href: "/#instruments", label: "Instruments" },
+  { href: "/teachers", label: "Our teachers" },
+  { href: "/#journey", label: "Online & in person" },
+];
 
 export function PublicShell({ children }: { children: ReactNode }) {
   const session = useSession();
   const path = usePathname();
-  const links = [{ href: "/teachers", label: "Teachers" }];
+  const [menu, setMenu] = useState(false);
+  const home = path === "/";
+  const on = (href: string) => !href.startsWith("/#") && (path === href || path.startsWith(`${href}/`));
+
+  const account =
+    session === "parent" ? (
+      <ButtonLink href="/parent" size="sm">
+        My dashboard <IArrow className="h-4 w-4" />
+      </ButtonLink>
+    ) : session === "teacher" ? (
+      <ButtonLink href="/teacher" size="sm">
+        Teacher dashboard <IArrow className="h-4 w-4" />
+      </ButtonLink>
+    ) : (
+      <>
+        {path !== "/login" && (
+          <Link href="/login" className="hidden h-10 items-center px-2 text-[14px] font-bold text-parchment hover:text-brand sm:inline-flex">
+            Log in
+          </Link>
+        )}
+        <ButtonLink href="/teachers" size="md" className="h-11 px-4 text-[14px]">
+          Find my teacher <IArrow className="h-4 w-4" />
+        </ButtonLink>
+      </>
+    );
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-30 bg-card/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-4 sm:px-6">
-          <HomeLink />
-          <nav className="flex items-center gap-1">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={cx(
-                  "inline-flex h-10 items-center rounded-xl px-3.5 text-[14.5px] font-bold transition-colors",
-                  path === l.href || path.startsWith(`${l.href}/`) ? "bg-brand-soft text-brand" : "text-ink-2 hover:bg-black/[0.04] hover:text-ink",
-                )}
+      <header className="sticky top-0 z-30 bg-night">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-[72px]">
+          <div className="flex h-[72px] items-center gap-6 border-b border-night-line">
+            <HomeLink />
+            <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Main">
+              {PUBLIC_LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={cx("inline-flex h-10 items-center px-3 text-[14px] transition-colors", on(l.href) ? "text-brand" : "text-parchment hover:text-brand")}
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="ml-auto flex items-center gap-2 lg:ml-4">
+              <div className="hidden items-center gap-2 sm:flex">{account}</div>
+              <button
+                onClick={() => setMenu(!menu)}
+                aria-label={menu ? "Close menu" : "Open menu"}
+                aria-expanded={menu}
+                className="flex h-11 w-11 items-center justify-center bg-parchment text-night lg:hidden"
               >
+                {menu ? <IX className="h-5 w-5" /> : <IMenu className="h-5 w-5" />}
+              </button>
+            </div>
+        </div>
+        </div>
+        {menu && (
+          <nav className="fade border-b border-night-line bg-night px-4 pb-5 pt-2 sm:px-6 lg:hidden" aria-label="Mobile">
+            {PUBLIC_LINKS.map((l) => (
+              <Link key={l.href} href={l.href} onClick={() => setMenu(false)} className={cx("block py-3 text-[16px]", on(l.href) ? "text-brand" : "text-parchment")}>
                 {l.label}
               </Link>
             ))}
-          </nav>
-          <div className="ml-auto flex items-center gap-2">
             {session === null && path !== "/login" && (
-              <ButtonLink href="/login" variant="outline" size="sm">
-                Log in
-              </ButtonLink>
+              <Link href="/login" onClick={() => setMenu(false)} className="block py-3 text-[16px] font-bold text-brand">
+                Log in to the demo
+              </Link>
             )}
-            {session === "parent" && (
-              <ButtonLink href="/parent" size="sm">
-                My dashboard
-              </ButtonLink>
-            )}
-            {session === "teacher" && (
-              <ButtonLink href="/teacher" size="sm">
-                Teacher dashboard
-              </ButtonLink>
-            )}
-          </div>
-        </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2 sm:hidden" onClick={() => setMenu(false)}>
+              {account}
+            </div>
+          </nav>
+        )}
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-6 sm:px-6 md:pt-8">{children}</main>
+      <main className={home ? "flex-1" : "mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-6 sm:px-6 md:pt-10"}>{children}</main>
+      <SiteFooter />
       <Toaster />
     </div>
+  );
+}
+
+function SiteFooter() {
+  const cols = [
+    {
+      title: "Learn music",
+      links: [
+        { href: "/#how-it-works", label: "How lessons work" },
+        { href: "/#instruments", label: "Instruments" },
+        { href: "/teachers", label: "Our teachers" },
+      ],
+    },
+    {
+      title: "About us",
+      links: [
+        { href: "/#journey", label: "Online & in-person lessons" },
+        { href: "/#demo", label: "Try the demo" },
+        { href: "/login", label: "Log in" },
+      ],
+    },
+  ];
+  return (
+    <footer className="bg-night text-parchment">
+      <div className="mx-auto max-w-[1440px] px-6 pb-10 pt-14 lg:px-[72px]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Wordmark />
+            <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-stone">
+              Music is a creative outlet. We help students develop their skills and express themselves through it.
+            </p>
+          </div>
+          {cols.map((c) => (
+            <div key={c.title}>
+              <p className="text-[14px] font-bold">{c.title}</p>
+              <ul className="mt-3 space-y-2.5">
+                {c.links.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className="text-[14px] text-stone hover:text-brand">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div>
+            <p className="text-[14px] font-bold">Support</p>
+            <ul className="mt-3 space-y-2.5 text-[14px] text-stone">
+              <li>
+                <a href="mailto:admin@craft-music.com" className="hover:text-brand">
+                  admin@craft-music.com
+                </a>
+              </li>
+              <li>
+                <a href="https://mvpcraft.dev" target="_blank" rel="noopener noreferrer" className="hover:text-brand">
+                  Built by MVP Craft
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="mt-12 flex flex-col gap-2 border-t border-ochre pt-6 text-[13px] text-stone sm:flex-row sm:justify-between">
+          <p>© 2026 CMK Music School</p>
+          <p>Demo app. Names, bookings and payments shown are sample data.</p>
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -18,7 +18,7 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto max-w-3xl pt-4 sm:pt-10">
-      <h1 className="font-display text-[30px] font-bold leading-tight sm:text-[36px]">Log in</h1>
+      <h1 className="font-display text-[34px] font-bold leading-tight sm:text-[42px]">Log in</h1>
       <p className="mt-2 text-[16px] text-ink-2">
         {wantsParent ? "Log in as a parent to carry on." : wantsTeacher ? "Log in as a teacher to carry on." : "Pick a demo account to look around."}
       </p>

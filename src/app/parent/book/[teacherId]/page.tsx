@@ -16,9 +16,9 @@ function Step({ n, title, children, hint }: { n: number; title: string; children
   return (
     <Card className="p-5 sm:p-6">
       <div className="mb-4 flex items-center gap-3">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-soft text-[13.5px] font-bold text-brand">{n}</span>
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-soft text-[13.5px] font-bold text-brand-ink">{n}</span>
         <div>
-          <h2 className="font-display text-[18px] font-bold leading-tight">{title}</h2>
+          <h2 className="font-display text-[22px] font-bold leading-tight">{title}</h2>
           {hint && <p className="text-[13px] text-ink-3">{hint}</p>}
         </div>
       </div>
@@ -85,7 +85,7 @@ export default function BookPage() {
   return (
     <>
       <BackLink href={`/teachers/${t.id}`} label={`${teacherName(t)}'s profile`} />
-      <h1 className="mb-6 font-display text-[26px] font-bold leading-tight sm:text-[30px]">Book a lesson with {teacherShort(t)}</h1>
+      <h1 className="mb-6 font-display text-[30px] font-bold leading-tight sm:text-[34px]">Book a lesson with {teacherShort(t)}</h1>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-4">
@@ -216,7 +216,7 @@ export default function BookPage() {
             )}
             <div className="mt-5 flex items-end justify-between border-t border-line pt-4">
               <span className="text-[14px] text-ink-2">Total</span>
-              <span className={cx("font-display text-[28px] font-bold leading-none", !chosen && "text-ink-3")}>
+              <span className={cx("font-display text-[32px] font-bold leading-none", !chosen && "text-ink-3")}>
                 <Money value={total} />
               </span>
             </div>

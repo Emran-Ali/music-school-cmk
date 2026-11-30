@@ -50,7 +50,7 @@ export default function CheckoutPage() {
   return (
     <>
       <BackLink href={`/parent/book/${d.teacherId}`} label="Back to booking" />
-      <h1 className="mb-6 font-display text-[26px] font-bold leading-tight sm:text-[30px]">Payment</h1>
+      <h1 className="mb-6 font-display text-[30px] font-bold leading-tight sm:text-[34px]">Payment</h1>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
         <div className="space-y-4">
@@ -61,7 +61,7 @@ export default function CheckoutPage() {
           <Card className="p-5 sm:p-6">
             <div className="mb-5 flex items-center gap-2">
               <ICard className="h-5 w-5 text-ink-2" />
-              <h2 className="font-display text-[18px] font-bold">Card details</h2>
+              <h2 className="font-display text-[22px] font-bold">Card details</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Name on card" className="sm:col-span-2">
@@ -89,13 +89,13 @@ export default function CheckoutPage() {
                 </>
               )}
             </Button>
-            <p className="mt-3 text-[13px] text-ink-3">Melody Land is an approved NSW Creative Kids provider. Ask the front desk about using a voucher.</p>
+            <p className="mt-3 text-[13px] text-ink-3">Using a Creative Kids voucher? Ask the front desk before you pay.</p>
           </Card>
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <Card className="p-5 sm:p-6">
-            <h2 className="font-display text-[18px] font-bold">Order summary</h2>
+            <h2 className="font-display text-[22px] font-bold">Order summary</h2>
             <div className="mt-4 flex items-center gap-3">
               <Avatar name={teacherName(t)} tone={t.tone} size={44} />
               <div className="min-w-0">
@@ -123,7 +123,7 @@ export default function CheckoutPage() {
               <span className="text-[14px] text-ink-2">
                 {booked.length} × {d.duration} min
               </span>
-              <span className="font-display text-[28px] font-bold leading-none">
+              <span className="font-display text-[32px] font-bold leading-none">
                 <Money value={total} />
               </span>
             </div>
@@ -146,10 +146,10 @@ function Receipt({ paymentId }: { paymentId: string }) {
   return (
     <div className="mx-auto max-w-xl">
       <div className="rise flex flex-col items-center text-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-white">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand text-on-brand">
           <ICheck className="h-8 w-8" />
         </span>
-        <h1 className="mt-5 font-display text-[30px] font-bold leading-tight">You're booked!</h1>
+        <h1 className="mt-5 font-display text-[34px] font-bold leading-tight">You're booked!</h1>
         <p className="mt-1.5 text-[16px] text-ink-2">
           {lessons.length} {lessons.length === 1 ? "lesson" : "lessons"} booked. {t ? `${teacherShort(t)} has been told.` : ""}
         </p>
@@ -167,7 +167,7 @@ function Receipt({ paymentId }: { paymentId: string }) {
         </ul>
         <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
           <span className="text-ink-2">Paid with {p.method}</span>
-          <span className="font-display text-[24px] font-bold">
+          <span className="font-display text-[28px] font-bold">
             <Money value={p.total} />
           </span>
         </div>

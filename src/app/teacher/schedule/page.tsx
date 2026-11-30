@@ -128,7 +128,7 @@ export default function SchedulePage() {
                           </div>
                         );
                       })}
-                      <button onClick={() => add(wd)} className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-[14px] font-bold text-brand hover:bg-brand-soft">
+                      <button onClick={() => add(wd)} className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-[14px] font-bold text-brand-ink hover:bg-brand-soft">
                         <IPlus className="h-4 w-4" /> Add time
                       </button>
                     </div>

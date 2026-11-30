@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
@@ -15,12 +16,13 @@ export function cx(...c: (string | false | null | undefined)[]) {
 
 /* ---------- Brand ---------- */
 
-export function Wordmark({ size = "md", className }: { size?: "sm" | "md" | "lg"; className?: string }) {
-  const s = { sm: ["text-[17px]", "text-[10.5px]"], md: ["text-[20px]", "text-[11.5px]"], lg: ["text-[30px]", "text-[14px]"] }[size];
+/** CMK emblem + name. `on` is the surface it sits on: the emblem and type are ivory on dark, black ink on light. */
+export function Wordmark({ size = "md", on = "dark", className }: { size?: "sm" | "md" | "lg"; on?: "dark" | "light"; className?: string }) {
+  const s = { sm: [40, "text-[22px]"], md: [48, "text-[26px]"], lg: [72, "text-[36px]"] }[size] as [number, string];
   return (
-    <span className={cx("inline-flex flex-col leading-none", className)}>
-      <span className={cx("font-display font-bold tracking-[-0.01em] text-brand", s[0])}>Melody Land</span>
-      <span className={cx("mt-[3px] tracking-[0.02em] text-ink-2", s[1])}>Music School</span>
+    <span className={cx("inline-flex items-center gap-2.5 leading-none", className)}>
+      <Image src="/brand/emblem.png" alt="" width={s[0]} height={Math.round((s[0] * 571) / 883)} className="shrink-0" loading="eager" />
+      <span className={cx("font-display tracking-[0.01em]", s[1], on === "dark" ? "text-parchment" : "text-ink")}>CMK Music School</span>
     </span>
   );
 }
@@ -30,9 +32,9 @@ export function Wordmark({ size = "md", className }: { size?: "sm" | "md" | "lg"
 type Variant = "primary" | "secondary" | "ghost" | "outline" | "danger";
 type Size = "lg" | "md" | "sm";
 const VARIANT: Record<Variant, string> = {
-  primary: "bg-brand text-white hover:bg-brand-hover disabled:bg-[#cdbfbf]",
-  secondary: "bg-brand-soft text-brand hover:bg-[#f0e1e1] disabled:opacity-50",
-  ghost: "text-brand hover:bg-brand-soft disabled:opacity-40",
+  primary: "bg-brand text-on-brand hover:bg-brand-hover disabled:bg-line-strong disabled:text-ink-2",
+  secondary: "bg-brand-soft text-brand-ink hover:bg-[#f1dcae] disabled:opacity-50",
+  ghost: "text-brand-ink hover:bg-brand-soft disabled:opacity-40",
   outline: "bg-card text-ink ring-1 ring-inset ring-line-strong hover:bg-black/[0.03] disabled:opacity-50",
   danger: "bg-card text-brand-red ring-1 ring-inset ring-brand-line hover:bg-brand-soft disabled:opacity-50",
 };
@@ -100,14 +102,14 @@ export function PageHeader({
   return (
     <div className="mb-6">
       {back && (
-        <Link href={back.href} className="-ml-1 mb-3 inline-flex items-center gap-1 text-[14px] font-bold text-ink-2 hover:text-brand">
+        <Link href={back.href} className="-ml-1 mb-3 inline-flex items-center gap-1 text-[14px] font-bold text-ink-2 hover:text-brand-ink">
           <IBack className="h-4 w-4" />
           {back.label}
         </Link>
       )}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="font-display text-[26px] font-bold leading-tight sm:text-[30px]">{title}</h1>
+          <h1 className="font-display text-[30px] font-bold leading-tight sm:text-[34px]">{title}</h1>
           {sub && <p className="mt-1 text-[15px] text-ink-2">{sub}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -118,7 +120,7 @@ export function PageHeader({
 
 export function BackLink({ href, label }: { href: string; label: string }) {
   return (
-    <Link href={href} className="-ml-1 mb-4 inline-flex items-center gap-1 text-[14px] font-bold text-ink-2 hover:text-brand">
+    <Link href={href} className="-ml-1 mb-4 inline-flex items-center gap-1 text-[14px] font-bold text-ink-2 hover:text-brand-ink">
       <IBack className="h-4 w-4" />
       {label}
     </Link>
@@ -128,7 +130,7 @@ export function BackLink({ href, label }: { href: string; label: string }) {
 export function SectionTitle({ children, action, className }: { children: ReactNode; action?: ReactNode; className?: string }) {
   return (
     <div className={cx("mb-3 flex items-center justify-between gap-3", className)}>
-      <h2 className="font-display text-[18px] font-bold">{children}</h2>
+      <h2 className="font-display text-[22px] font-bold">{children}</h2>
       {action}
     </div>
   );
@@ -149,7 +151,7 @@ export function Stat({ label, value, sub, href }: { label: string; value: ReactN
   const body = (
     <>
       <p className="text-[13.5px] font-bold text-ink-2">{label}</p>
-      <p className="mt-1.5 font-display text-[30px] font-bold leading-none">{value}</p>
+      <p className="mt-1.5 font-display text-[34px] font-bold leading-none">{value}</p>
       {sub && <p className="mt-2 text-[13px] text-ink-3">{sub}</p>}
     </>
   );
@@ -166,8 +168,8 @@ export function Stat({ label, value, sub, href }: { label: string; value: ReactN
 
 type Tone = "brand" | "solid" | "neutral" | "muted" | "ok" | "warn";
 const TONE: Record<Tone, string> = {
-  brand: "bg-brand-soft text-brand",
-  solid: "bg-brand text-white",
+  brand: "bg-brand-soft text-brand-ink",
+  solid: "bg-brand text-on-brand",
   neutral: "bg-card text-ink ring-1 ring-inset ring-line-strong",
   muted: "bg-black/[0.05] text-ink-2",
   ok: "bg-ok-soft text-ok",
@@ -214,7 +216,7 @@ export function LessonStatusTag({ lesson }: { lesson: Lesson }) {
 /* ---------- Avatar ---------- */
 
 const TONES = [
-  "bg-brand-soft text-brand",
+  "bg-brand-soft text-brand-ink",
   "bg-ch-soft text-ch",
   "bg-dural-soft text-dural",
   "bg-wood-soft text-wood",
@@ -227,7 +229,7 @@ const TONES = [
 export function Avatar({ name, tone = 0, size = 44, className }: { name: string; tone?: number; size?: number; className?: string }) {
   return (
     <span
-      className={cx("flex shrink-0 items-center justify-center rounded-full font-display font-bold", TONES[tone % TONES.length], className)}
+      className={cx("flex shrink-0 items-center justify-center rounded-full font-bold", TONES[tone % TONES.length], className)}
       style={{ width: size, height: size, fontSize: size * 0.38 }}
     >
       {initials(name)}
@@ -326,7 +328,7 @@ export function Chip({ on, onClick, children, disabled }: { on: boolean; onClick
       onClick={onClick}
       className={cx(
         "inline-flex min-h-9 max-w-full shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-left text-[14px] font-bold leading-tight transition-colors disabled:opacity-40",
-        on ? "bg-brand text-white" : "bg-card text-ink-2 ring-1 ring-inset ring-line-strong hover:text-ink",
+        on ? "bg-brand text-on-brand" : "bg-card text-ink-2 ring-1 ring-inset ring-line-strong hover:text-ink",
       )}
     >
       {on && <ICheck className="h-4 w-4" />}
@@ -363,7 +365,7 @@ export function ChoiceCard({
         on ? "bg-brand-soft ring-[1.5px] ring-brand" : "bg-card ring-1 ring-line hover:ring-line-strong",
       )}
     >
-      <span className={cx("flex h-5 w-5 shrink-0 items-center justify-center rounded-full", on ? "bg-brand text-white" : "ring-[1.5px] ring-line-strong")}>
+      <span className={cx("flex h-5 w-5 shrink-0 items-center justify-center rounded-full", on ? "bg-brand text-on-brand" : "ring-[1.5px] ring-line-strong")}>
         {on && <ICheck className="h-3.5 w-3.5" />}
       </span>
       <span className="min-w-0 flex-1">
@@ -424,7 +426,7 @@ export function Modal({
       >
         <div className="flex items-start gap-3 px-5 pb-3 pt-5 sm:px-6">
           <div className="min-w-0 flex-1">
-            <h2 className="font-display text-[21px] font-bold leading-tight">{title}</h2>
+            <h2 className="font-display text-[25px] font-bold leading-tight">{title}</h2>
             {sub && <p className="mt-1 text-[14.5px] text-ink-2">{sub}</p>}
           </div>
           <button onClick={onClose} aria-label="Close" className="-mr-1 flex h-9 w-9 items-center justify-center rounded-full text-ink-2 hover:bg-black/[0.05]">

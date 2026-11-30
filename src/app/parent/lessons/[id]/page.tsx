@@ -40,7 +40,7 @@ export default function ParentLessonDetail() {
               <LessonStatusTag lesson={l} />
               {l.kind === "casual" && <Tag>One-off</Tag>}
             </div>
-            <h1 className={`mt-2 font-display text-[28px] font-bold leading-tight ${l.status === "cancelled" ? "text-ink-3 line-through decoration-ink-3/40" : ""}`}>
+            <h1 className={`mt-2 font-display text-[32px] font-bold leading-tight ${l.status === "cancelled" ? "text-ink-3 line-through decoration-ink-3/40" : ""}`}>
               {fmtDayLong(l.date)}
             </h1>
             <p className="mt-1 text-[17px] text-ink">
@@ -86,7 +86,7 @@ export default function ParentLessonDetail() {
                 {makeupLesson && (
                   <p className="mt-1 text-ink-2">
                     Made up on{" "}
-                    <Link href={`/parent/lessons/${makeupLesson.id}`} className="font-bold text-brand underline decoration-brand/30 underline-offset-4">
+                    <Link href={`/parent/lessons/${makeupLesson.id}`} className="font-bold text-brand-ink underline decoration-brand-ink/30 underline-offset-4">
                       {fmtDay(makeupLesson.date)}
                     </Link>
                     .
@@ -119,7 +119,7 @@ export default function ParentLessonDetail() {
             <Link href={`/teachers/${t.id}`} className="flex items-center gap-3">
               <Avatar name={teacherName(t)} tone={t.tone} size={48} />
               <div>
-                <p className="font-bold hover:text-brand">{teacherName(t)}</p>
+                <p className="font-bold hover:text-brand-ink">{teacherName(t)}</p>
                 <p className="text-[13.5px] text-ink-2">{t.headline}</p>
               </div>
             </Link>
@@ -133,7 +133,7 @@ export default function ParentLessonDetail() {
               <p className="mt-1 text-[14px] text-ink-2">
                 {payment.description}, paid {fmtStamp(payment)} with {payment.method}.
               </p>
-              <Link href="/parent/profile#payments" className="mt-2 inline-block text-[14px] font-bold text-brand hover:underline">
+              <Link href="/parent/profile#payments" className="mt-2 inline-block text-[14px] font-bold text-brand-ink hover:underline">
                 View receipt
               </Link>
             </Card>

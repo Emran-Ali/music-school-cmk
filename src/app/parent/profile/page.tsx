@@ -139,7 +139,7 @@ export default function ParentProfile() {
                         {fmtStamp(p)} · {p.method}
                       </span>
                     </span>
-                    <span className="font-display text-[18px] font-bold">
+                    <span className="font-display text-[22px] font-bold">
                       <Money value={p.total} />
                     </span>
                   </summary>
@@ -162,7 +162,7 @@ export default function ParentProfile() {
 
         <aside className="space-y-4">
           <Card>
-            <p className="font-display text-[18px] font-bold">Make-up policy</p>
+            <p className="font-display text-[22px] font-bold">Make-up policy</p>
             <ul className="mt-3 space-y-2.5 text-[14.5px] leading-snug">
               {[
                 "Cancel at least 24 hours before a lesson and you keep a make-up to book later.",
@@ -180,7 +180,7 @@ export default function ParentProfile() {
           </Card>
           <Card>
             <p className="font-bold">Need help?</p>
-            <p className="mt-1 text-[14px] text-ink-2">Call or WhatsApp Melody Land on 0450 090 730.</p>
+            <p className="mt-1 text-[14px] text-ink-2">Email the CMK front desk at admin@craft-music.com.</p>
           </Card>
         </aside>
       </div>

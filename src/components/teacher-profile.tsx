@@ -22,7 +22,7 @@ export function TeacherProfileView({ teacher: t, aside }: { teacher: Teacher; as
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           <Avatar name={teacherName(t)} tone={t.tone} size={84} />
           <div className="min-w-0 flex-1">
-            <h1 className="font-display text-[28px] font-bold leading-tight">{teacherName(t)}</h1>
+            <h1 className="font-display text-[32px] font-bold leading-tight">{teacherName(t)}</h1>
             <p className="mt-1 text-[16px] text-ink-2">{t.headline}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {places.map((p) => (
@@ -37,7 +37,7 @@ export function TeacherProfileView({ teacher: t, aside }: { teacher: Teacher; as
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
-          <h2 className="font-display text-[17px] font-bold">Teaches</h2>
+          <h2 className="font-display text-[21px] font-bold">Teaches</h2>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {t.disciplines.map((d) => (
               <Tag key={d} tone="brand" className="h-7 px-3 text-[13px]">
@@ -59,7 +59,7 @@ export function TeacherProfileView({ teacher: t, aside }: { teacher: Teacher; as
         </Card>
 
         <Card>
-          <h2 className="font-display text-[17px] font-bold">About the lessons</h2>
+          <h2 className="font-display text-[21px] font-bold">About the lessons</h2>
           <dl className="mt-3 grid grid-cols-[120px_1fr] gap-y-2 text-[14.5px]">
             <dt className="text-ink-3">Ages</dt>
             <dd className="font-bold">{t.ages}</dd>
@@ -75,7 +75,7 @@ export function TeacherProfileView({ teacher: t, aside }: { teacher: Teacher; as
         </Card>
 
         <Card>
-          <h2 className="font-display text-[17px] font-bold">Teaching hours</h2>
+          <h2 className="font-display text-[21px] font-bold">Teaching hours</h2>
           <ul className="mt-3 divide-y divide-line">
             {days.map((d) => (
               <li key={d} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 py-2.5 first:pt-0 last:pb-0">
@@ -98,7 +98,7 @@ export function TeacherProfileView({ teacher: t, aside }: { teacher: Teacher; as
         </Card>
 
         <Card>
-          <h2 className="font-display text-[17px] font-bold">Qualifications</h2>
+          <h2 className="font-display text-[21px] font-bold">Qualifications</h2>
           <ul className="mt-3 space-y-2">
             {t.qualifications.map((q) => (
               <li key={q} className="flex items-start gap-2 text-[14.5px]">
